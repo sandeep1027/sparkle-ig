@@ -1,3 +1,5 @@
+#import "../Features/Interface/AppearancePresets.h"
+#import "../Features/Interface/DayNight.h"
 #import "../Features/Interface/ThemeColors.h"
 #import "SPKSettingsInfoSheetViewController.h"
 #import "SPKNewBadges.h"
@@ -327,6 +329,24 @@ UIMenu *SPKHiddenChatsRevealResetMenu(void) {
         SPKMenuCommand(SPKL(@"MENU_APP_BACKGROUNDED"), nil, nil, @"msgs_hidden_chats_reveal_reset", @"background", NO),
         SPKMenuCommand(SPKL(@"MENU_MANUALLY"), nil, nil, @"msgs_hidden_chats_reveal_reset", @"never", NO)
     ]];
+}
+
+UIMenu *SPKDayNightModeMenu(void) {
+    return [UIMenu menuWithChildren:@[
+        SPKMenuCommand(SPKL(@"MENU_OFF"), nil, nil, kSPKDayNightModeKey, @"off", NO),
+        SPKMenuCommand(SPKL(@"INTERFACE_DAYNIGHT_MODE_SCHEDULE"), nil, nil, kSPKDayNightModeKey, @"schedule", NO),
+        SPKMenuCommand(SPKL(@"INTERFACE_DAYNIGHT_MODE_SYSTEM"), nil, nil, kSPKDayNightModeKey, @"system", NO),
+    ]];
+}
+
+/// "None" and every saved preset. Built when the page is, so a preset saved while it
+/// is open appears the next time the page opens.
+UIMenu *SPKDayNightPresetMenu(NSString *defaultsKey) {
+    NSMutableArray<UIMenuElement *> *commands = [NSMutableArray array];
+    [commands addObject:SPKMenuCommand(SPKL(@"INTERFACE_DAYNIGHT_PRESET_NONE"), nil, nil, defaultsKey, @"", NO)];
+    for (NSString *name in SPKAppearancePresetNames())
+        [commands addObject:SPKMenuCommand(name, nil, nil, defaultsKey, name, NO)];
+    return [UIMenu menuWithChildren:commands];
 }
 
 UIMenu *SPKThemeMenu(void) {

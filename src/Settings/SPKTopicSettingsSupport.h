@@ -37,6 +37,8 @@ UIMenu *SPKHiddenChatsRevealResetMenu(void);
 UIMenu *SPKAppLockDelayMenu(void);
 UIMenu *SPKBedtimeHourMenu(NSString *defaultsKey);
 UIMenu *SPKThemeMenu(void);
+UIMenu *SPKDayNightModeMenu(void);
+UIMenu *SPKDayNightPresetMenu(NSString *defaultsKey);
 UIMenu *SPKLastActiveFormatMenu(void);
 UIMenu *SPKLiquidGlassModeMenu(void);
 UIMenu *SPKLiquidGlassTabBarStateMenu(void);

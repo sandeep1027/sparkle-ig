@@ -12,6 +12,7 @@
 #import "../SPKTabEditorViewController.h"
 #import "SPKNotificationSettingsProvider.h"
 #import "../../Features/Interface/AppearancePresets.h"
+#import "../../Features/Interface/DayNight.h"
 #import "../../Features/Interface/SPKNativeTabBar.h"
 #import "../../Features/Interface/ThemeColors.h"
 
@@ -121,7 +122,9 @@ static void SPKThemePickPreset(NSString *title, BOOL destructive, void (^choose)
                                                                    message:names.count ? nil : SPKL(@"INTERFACE_PRESET_NONE")
                                                             preferredStyle:UIAlertControllerStyleActionSheet];
     for (NSString *name in names) {
-        [sheet addAction:[UIAlertAction actionWithTitle:name
+        NSString *summary = SPKAppearancePresetSummary(name);
+        NSString *rowTitle = summary.length ? [NSString stringWithFormat:@"%@ (%@)", name, summary] : name;
+        [sheet addAction:[UIAlertAction actionWithTitle:rowTitle
                                                   style:destructive ? UIAlertActionStyleDestructive : UIAlertActionStyleDefault
                                                 handler:^(__unused UIAlertAction *action) {
                                                     choose(name);
@@ -172,7 +175,43 @@ static NSArray<SPKSetting *> *SPKThemeRows(void) {
                                                           SPKAppearancePresetDelete(name);
                                                       });
                                                   }];
-    return @[ theme, customColor, save, apply, remove ];
+    NSMutableArray<SPKSetting *> *partRows = [NSMutableArray array];
+    for (NSDictionary *part in SPKAppearancePresetParts()) {
+        [partRows addObject:[SPKSetting switchCellWithTitle:part[@"title"]
+                                                defaultsKey:SPKAppearancePresetPartPrefKey(part[@"id"])]];
+    }
+    SPKSetting *parts = SPKSettingWithHelp([SPKSetting navigationCellWithTitle:SPKL(@"INTERFACE_PRESET_PARTS_TITLE")
+                                                                      subtitle:@""
+                                                                          icon:SPKSettingsIcon(@"layout")
+                                                                   navSections:@[ SPKTopicSection(SPKL(@"INTERFACE_PRESET_PARTS_TITLE"), partRows, SPKL(@"INTERFACE_PRESET_PARTS_FOOTER")) ]],
+                                           SPKL(@"INTERFACE_PRESET_PARTS_HELP"));
+    SPKSetting *mode = SPKSettingWithHelp([SPKSetting menuCellWithTitle:SPKL(@"INTERFACE_DAYNIGHT_TITLE")
+                                                                   icon:SPKSettingsIcon(@"moon")
+                                                                   menu:SPKDayNightModeMenu()],
+                                          SPKL(@"INTERFACE_DAYNIGHT_HELP"));
+    SPKSetting *dayPreset = [SPKSetting menuCellWithTitle:SPKL(@"INTERFACE_DAYNIGHT_DAY_TITLE")
+                                                     icon:SPKSettingsIcon(@"layout")
+                                                     menu:SPKDayNightPresetMenu(kSPKDayNightDayPresetKey)];
+    SPKSetting *nightPreset = [SPKSetting menuCellWithTitle:SPKL(@"INTERFACE_DAYNIGHT_NIGHT_TITLE")
+                                                       icon:SPKSettingsIcon(@"layout")
+                                                       menu:SPKDayNightPresetMenu(kSPKDayNightNightPresetKey)];
+    SPKSetting *nightFrom = [SPKSetting menuCellWithTitle:SPKL(@"INTERFACE_DAYNIGHT_NIGHT_FROM_TITLE")
+                                                     icon:SPKSettingsIcon(@"clock")
+                                                     menu:SPKBedtimeHourMenu(kSPKDayNightNightStartKey)];
+    SPKSetting *nightUntil = [SPKSetting menuCellWithTitle:SPKL(@"INTERFACE_DAYNIGHT_NIGHT_UNTIL_TITLE")
+                                                      icon:SPKSettingsIcon(@"clock")
+                                                      menu:SPKBedtimeHourMenu(kSPKDayNightNightEndKey)];
+    for (SPKSetting *row in @[ dayPreset, nightPreset ]) {
+        row.enabledProvider = ^BOOL {
+            return ![[SPKUtils getStringPref:kSPKDayNightModeKey] isEqualToString:@"off"] && SPKAppearancePresetNames().count > 0;
+        };
+    }
+    for (SPKSetting *row in @[ nightFrom, nightUntil ]) {
+        row.enabledProvider = ^BOOL {
+            return [[SPKUtils getStringPref:kSPKDayNightModeKey] isEqualToString:@"schedule"];
+        };
+    }
+    return @[ theme, customColor, parts, save, apply, remove, mode, dayPreset, nightPreset, nightFrom, nightUntil ];
 }
 
 @implementation SPKInterfaceSettingsProvider

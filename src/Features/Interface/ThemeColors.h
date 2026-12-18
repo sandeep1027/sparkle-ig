@@ -20,7 +20,7 @@ FOUNDATION_EXPORT NSArray<NSDictionary<NSString *, NSString *> *> *SPKThemeNamed
 FOUNDATION_EXPORT NSString *SPKThemeEffectiveHex(void);
 
 /// Parses RRGGBB (with or without a leading #). Returns NO for anything else.
-FOUNDATION_EXPORT BOOL SPKThemeParseHex(NSString *_Nullable hex, uint32_t *outRGB);
+FOUNDATION_EXPORT BOOL SPKThemeParseHex(NSString *_Nullable hex, uint32_t *_Nullable outRGB);
 
 /// Mixes `rgb` toward white by `amount` (0 to 1).
 FOUNDATION_EXPORT uint32_t SPKThemeMixWithWhite(uint32_t rgb, double amount);
