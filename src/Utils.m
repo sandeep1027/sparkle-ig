@@ -1167,6 +1167,18 @@ static BOOL SPKPrefIsGlobalKey(NSString *key) {
             // and arms hooks at launch, so it cannot be namespaced per account.
             @"general_ghost_armed",
             @"general_ghost_until",
+            // Focus profiles are one install-wide state, and arming them keeps hooks
+            // installed at launch, so none of it is namespaced per account.
+            @"general_focus_armed",
+            @"general_focus_active",
+            @"general_focus_backup",
+            @"general_focus_custom_feed_hide_stories_tray",
+            @"general_focus_custom_feed_hide_suggested_posts",
+            @"general_focus_custom_feed_hide_suggested_reels",
+            @"general_focus_custom_feed_hide_entire_feed",
+            @"general_focus_custom_reels_prevent_doom_scroll",
+            @"general_focus_custom_general_privacy_app_switcher",
+            @"general_focus_custom_ghost",
             // The app font is resolved by the very first view Instagram builds, from
             // hooks installed in %ctor -- long before any account session exists. A
             // per-account key would read the global default on every cold launch.

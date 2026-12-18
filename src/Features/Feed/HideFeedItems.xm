@@ -541,6 +541,10 @@ static NSArray *spkSundialFilterAndLimit(NSArray *list, id dataSource) {
 %end
 
 static BOOL SPKAnyFeedFilteringPrefEnabled(void) {
+    // Focus profiles switch the feed hides on and off while the app runs, so their
+    // hooks have to exist even when none of those switches is on at launch.
+    if ([[NSUserDefaults standardUserDefaults] boolForKey:@"general_focus_armed"])
+        return YES;
     for (NSString *key in @[
              @"general_hide_ads_feed",
              @"general_hide_ads_reels",

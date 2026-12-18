@@ -10,6 +10,7 @@
 #import "../../Shared/MediaPreview/SPKFullScreenImageViewController.h"
 #import "../../Utils.h"
 #import "../../Features/General/AppPrivacy.h"
+#import "../../Features/General/FocusProfiles.h"
 #import "../../Features/General/GhostMode.h"
 #import "../../Features/General/HideMuse.h"
 #import "../../Features/General/KeepOtherAudioPlaying.h"
@@ -64,6 +65,72 @@ static void SPKGhostModeRowTapped(void) {
     sheet.popoverPresentationController.sourceView = presenter.view;
     sheet.popoverPresentationController.sourceRect = CGRectMake(CGRectGetMidX(presenter.view.bounds), CGRectGetMidY(presenter.view.bounds), 1.0, 1.0);
     [presenter presentViewController:sheet animated:YES completion:nil];
+}
+
+// Tapping the Focus row picks a profile, or ends the one that is on.
+static void SPKFocusRowTapped(void) {
+    UIViewController *presenter = SPKGhostPresenter();
+    if (!presenter)
+        return;
+    UIAlertController *sheet = [UIAlertController alertControllerWithTitle:SPKL(@"GENERAL_FOCUS_PICK_TITLE")
+                                                                   message:SPKL(@"GENERAL_FOCUS_PICK_MESSAGE")
+                                                            preferredStyle:UIAlertControllerStyleActionSheet];
+    NSString *active = SPKFocusActiveProfileID();
+    for (NSDictionary *profile in SPKFocusProfiles()) {
+        NSString *profileID = profile[@"id"];
+        BOOL isActive = [profileID isEqualToString:active];
+        NSString *title = isActive ? [profile[@"title"] stringByAppendingString:@" \u2713"] : profile[@"title"];
+        [sheet addAction:[UIAlertAction actionWithTitle:title
+                                                  style:UIAlertActionStyleDefault
+                                                handler:^(__unused UIAlertAction *action) {
+                                                    SPKFocusApplyProfile(profileID);
+                                                }]];
+    }
+    if (active.length > 0) {
+        [sheet addAction:[UIAlertAction actionWithTitle:SPKL(@"GENERAL_FOCUS_END")
+                                                  style:UIAlertActionStyleDestructive
+                                                handler:^(__unused UIAlertAction *action) {
+                                                    SPKFocusApplyProfile(nil);
+                                                }]];
+    }
+    [sheet addAction:[UIAlertAction actionWithTitle:SPKL(@"ALERT_ACTION_CANCEL") style:UIAlertActionStyleCancel handler:nil]];
+    sheet.popoverPresentationController.sourceView = presenter.view;
+    sheet.popoverPresentationController.sourceRect = CGRectMake(CGRectGetMidX(presenter.view.bounds), CGRectGetMidY(presenter.view.bounds), 1.0, 1.0);
+    [presenter presentViewController:sheet animated:YES completion:nil];
+}
+
+static NSArray<SPKSetting *> *SPKGeneralFocusRows(void) {
+    SPKSetting *armed = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"GENERAL_FOCUS_ARMED_TITLE")
+                                                                      icon:SPKSettingsIcon(@"clock")
+                                                               defaultsKey:kSPKFocusArmedKey],
+                                           SPKL(@"GENERAL_FOCUS_ARMED_HELP"));
+    armed.requiresRestart = YES;
+
+    SPKSetting *control = SPKSettingWithHelp([SPKSetting buttonCellWithTitle:SPKL(@"GENERAL_FOCUS_CONTROL_TITLE")
+                                                                    subtitle:@""
+                                                                        icon:SPKSettingsIcon(@"clock")
+                                                                      action:^{
+                                                                          SPKFocusRowTapped();
+                                                                      }],
+                                             SPKL(@"GENERAL_FOCUS_CONTROL_HELP"));
+    control.accessoryTextProvider = ^NSString * {
+        return SPKFocusStatusText();
+    };
+    control.enabledProvider = ^BOOL {
+        return SPKFocusProfilesArmed();
+    };
+
+    NSMutableArray<SPKSetting *> *leverRows = [NSMutableArray array];
+    for (NSDictionary *lever in SPKFocusLevers()) {
+        [leverRows addObject:[SPKSetting switchCellWithTitle:lever[@"title"]
+                                                 defaultsKey:[kSPKFocusCustomKeyPrefix stringByAppendingString:lever[@"id"]]]];
+    }
+    SPKSetting *custom = SPKSettingWithHelp([SPKSetting navigationCellWithTitle:SPKL(@"GENERAL_FOCUS_CUSTOM_TITLE")
+                                                                        subtitle:@""
+                                                                            icon:SPKSettingsIcon(@"clock")
+                                                                     navSections:@[ SPKTopicSection(SPKL(@"GENERAL_FOCUS_CUSTOM_TITLE"), leverRows, SPKL(@"GENERAL_FOCUS_CUSTOM_FOOTER")) ]],
+                                            SPKL(@"GENERAL_FOCUS_CUSTOM_HELP"));
+    return @[ armed, control, custom ];
 }
 
 // Ghost mode: arming it (a restart, so the hooks are installed) and starting or
@@ -336,6 +403,7 @@ static SPKSetting *SPKPerAccountSharedEntry(NSString *title, UIImage *icon, NSSt
         ],
                         nil),
         SPKTopicSection(SPKL(@"GENERAL_GHOST_HEADER"), SPKGeneralGhostRows(), SPKL(@"GENERAL_GHOST_FOOTER")),
+        SPKTopicSection(SPKL(@"GENERAL_FOCUS_HEADER"), SPKGeneralFocusRows(), SPKL(@"GENERAL_FOCUS_FOOTER")),
         SPKTopicSection(SPKL(@"GENERAL_PRIVACY_HEADER"), SPKGeneralPrivacyRows(), nil),
         SPKTopicSection(SPKL(@"GENERAL_SHARING_HEADER"), @[
             SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"GENERAL_SHARING_HIDE_CREATE_GROUP_BUTTON_TITLE")
