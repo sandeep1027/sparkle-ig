@@ -5,6 +5,7 @@
 #import <objc/runtime.h>
 
 #import "../../AssetUtils.h"
+#import "../../Features/General/GhostMode.h"
 #import "../../Networking/SPKInstagramAPI.h"
 #import "../../Shared/UI/SPKIGAlertPresenter.h"
 #import "../../Shared/UI/SPKMediaChrome.h"
@@ -1089,6 +1090,9 @@ static NSString *SPKDirectManualSeenListHelpText(BOOL manualSeenEnabled) {
 }
 
 BOOL SPKDirectManualSeenAppliesToSource(id source) {
+    // Ghost mode covers every chat, including the ones the Excluded list exempts.
+    if (SPKGhostModeActive())
+        return YES;
     BOOL manualSeenEnabled = [SPKUtils getBoolPref:@"msgs_manual_seen"];
     NSArray<NSDictionary *> *threads = SPKDirectManualSeenThreadList(manualSeenEnabled);
     if (threads.count == 0)

@@ -195,6 +195,8 @@ static NSDictionary *SPKFeatureDefaults(void) {
         @"general_privacy_app_switcher" : @(NO),
         @"general_app_lock" : @(NO),
         @"general_app_lock_delay" : @"0",
+        @"general_ghost_armed" : @(NO),
+        @"general_ghost_until" : @(0),
         @"msgs_auto_save_filter_mode" : @"all",
         @"msgs_presence_notifications" : @(NO),
         @"msgs_presence_notify_online" : @(YES),

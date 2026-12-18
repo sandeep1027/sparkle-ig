@@ -3,6 +3,7 @@
 #import "App/SPKCore.h"
 #import "App/SPKStabilityGuard.h"
 #import "AssetUtils.h"
+#import "Features/General/GhostMode.h"
 #import "Settings/SPKPreferenceAvailability.h"
 #import "Settings/SPKPreferences.h"
 #import "Shared/Account/SPKAccountManager.h"
@@ -1162,6 +1163,10 @@ static BOOL SPKPrefIsGlobalKey(NSString *key) {
             @"general_app_lock",
             @"general_app_lock_delay",
             @"general_privacy_app_switcher",
+            // Ghost mode is read straight from the defaults by the accessor itself
+            // and arms hooks at launch, so it cannot be namespaced per account.
+            @"general_ghost_armed",
+            @"general_ghost_until",
             // The app font is resolved by the very first view Instagram builds, from
             // hooks installed in %ctor -- long before any account session exists. A
             // per-account key would read the global default on every cold launch.
@@ -1325,6 +1330,10 @@ static id SPKPrefValueWithMasterOverlay(NSString *key) {
     if (SPKMasterDisableActive() && ![SPKMasterDisableBypassKeys() containsObject:key]) {
         return SPKCoreRegisteredDefaults()[key];
     }
+    // Ghost mode answers for the few seen and typing settings it holds back.
+    id ghostValue = SPKGhostModeOverrideForKey(key);
+    if (ghostValue)
+        return ghostValue;
     NSString *effectiveKey = SPKEffectivePreferenceKey(key);
     if (![effectiveKey isEqualToString:key]) {
         id perAccountValue = [defaults objectForKey:effectiveKey];

@@ -1,6 +1,7 @@
 #import "SPKStrings.h"
 #import "SPKInstantsManualSeenUsers.h"
 
+#import "../../Features/General/GhostMode.h"
 #import "../../Features/Instants/InstantsManualSeen.h"
 #import "../../Networking/SPKInstagramAPI.h"
 #import "../../Utils.h"
@@ -49,14 +50,23 @@ NSUInteger SPKInstantsManualSeenUserCount(void) {
 }
 
 BOOL SPKInstantsManualSeenCoversEveryone(void) {
+    if (SPKGhostModeActive())
+        return YES;
     return SPKInstantsManualSeenAllUsersMode() && SPKInstantsManualSeenUserCount() == 0;
 }
 
 BOOL SPKInstantsManualSeenAppliesToAuthorPK(NSString *authorPK) {
+    if (SPKGhostModeActive())
+        return YES;
     return SPKAutoSaveFilterApplies(SPKInstantsManualSeenUsersConfig(), authorPK);
 }
 
 SPKInstantsManualSeenAuthorTest SPKInstantsManualSeenMakeAuthorTest(void) {
+    if (SPKGhostModeActive()) {
+        return ^BOOL(__unused NSString *authorPK) {
+            return YES;
+        };
+    }
     BOOL allMode = SPKInstantsManualSeenAllUsersMode();
     NSMutableSet<NSString *> *listed = [NSMutableSet set];
     for (NSDictionary *entry in SPKAutoSaveFilterList(SPKInstantsManualSeenUsersConfig())) {
@@ -92,6 +102,8 @@ static NSDictionary *SPKInstantsManualSeenEntryForUsername(NSString *username) {
 }
 
 BOOL SPKInstantsManualSeenAppliesToUsername(NSString *username) {
+    if (SPKGhostModeActive())
+        return YES;
     BOOL listed = SPKInstantsManualSeenEntryForUsername(username) != nil;
     return SPKInstantsManualSeenAllUsersMode() ? !listed : listed;
 }

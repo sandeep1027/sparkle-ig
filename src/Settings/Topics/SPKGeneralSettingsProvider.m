@@ -10,6 +10,7 @@
 #import "../../Shared/MediaPreview/SPKFullScreenImageViewController.h"
 #import "../../Utils.h"
 #import "../../Features/General/AppPrivacy.h"
+#import "../../Features/General/GhostMode.h"
 #import "../../Features/General/HideMuse.h"
 #import "../../Features/General/KeepOtherAudioPlaying.h"
 #import "../SPKActionSectionIconPickerViewController.h"
@@ -18,6 +19,77 @@
 #import "../SPKPreferenceAvailability.h"
 #import "../SPKSettingsInfoSheetViewController.h"
 #import "../SPKTopicSettingsSupport.h"
+
+static UIViewController *SPKGhostPresenter(void) {
+    UIViewController *presenter = UIApplication.sharedApplication.keyWindow.rootViewController;
+    while (presenter.presentedViewController)
+        presenter = presenter.presentedViewController;
+    return presenter;
+}
+
+// Tapping the Ghost Mode row ends a run that is going, or asks how long to start one.
+static void SPKGhostModeRowTapped(void) {
+    if (SPKGhostModeActive()) {
+        SPKGhostModeStop();
+        return;
+    }
+    UIViewController *presenter = SPKGhostPresenter();
+    if (!presenter)
+        return;
+
+    UIAlertController *sheet = [UIAlertController alertControllerWithTitle:SPKL(@"GENERAL_GHOST_START_TITLE")
+                                                                   message:SPKL(@"GENERAL_GHOST_START_MESSAGE")
+                                                            preferredStyle:UIAlertControllerStyleActionSheet];
+    [sheet addAction:[UIAlertAction actionWithTitle:SPKL(@"GENERAL_GHOST_START_1_HOUR")
+                                              style:UIAlertActionStyleDefault
+                                            handler:^(__unused UIAlertAction *action) {
+                                                SPKGhostModeStart(3600);
+                                            }]];
+    [sheet addAction:[UIAlertAction actionWithTitle:SPKL(@"GENERAL_GHOST_START_4_HOURS")
+                                              style:UIAlertActionStyleDefault
+                                            handler:^(__unused UIAlertAction *action) {
+                                                SPKGhostModeStart(4 * 3600);
+                                            }]];
+    [sheet addAction:[UIAlertAction actionWithTitle:SPKL(@"GENERAL_GHOST_START_UNTIL_MORNING")
+                                              style:UIAlertActionStyleDefault
+                                            handler:^(__unused UIAlertAction *action) {
+                                                SPKGhostModeStartUntilMorning();
+                                            }]];
+    [sheet addAction:[UIAlertAction actionWithTitle:SPKL(@"GENERAL_GHOST_START_UNTIL_OFF")
+                                              style:UIAlertActionStyleDefault
+                                            handler:^(__unused UIAlertAction *action) {
+                                                SPKGhostModeStart(0);
+                                            }]];
+    [sheet addAction:[UIAlertAction actionWithTitle:SPKL(@"ALERT_ACTION_CANCEL") style:UIAlertActionStyleCancel handler:nil]];
+    sheet.popoverPresentationController.sourceView = presenter.view;
+    sheet.popoverPresentationController.sourceRect = CGRectMake(CGRectGetMidX(presenter.view.bounds), CGRectGetMidY(presenter.view.bounds), 1.0, 1.0);
+    [presenter presentViewController:sheet animated:YES completion:nil];
+}
+
+// Ghost mode: arming it (a restart, so the hooks are installed) and starting or
+// ending a run.
+static NSArray<SPKSetting *> *SPKGeneralGhostRows(void) {
+    SPKSetting *armed = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"GENERAL_GHOST_ARMED_TITLE")
+                                                                      icon:SPKSettingsIcon(@"eye_off")
+                                                               defaultsKey:kSPKGhostArmedKey],
+                                           SPKL(@"GENERAL_GHOST_ARMED_HELP"));
+    armed.requiresRestart = YES;
+
+    SPKSetting *control = SPKSettingWithHelp([SPKSetting buttonCellWithTitle:SPKL(@"GENERAL_GHOST_CONTROL_TITLE")
+                                                                    subtitle:@""
+                                                                        icon:SPKSettingsIcon(@"eye_off")
+                                                                      action:^{
+                                                                          SPKGhostModeRowTapped();
+                                                                      }],
+                                             SPKL(@"GENERAL_GHOST_CONTROL_HELP"));
+    control.accessoryTextProvider = ^NSString * {
+        return SPKGhostModeStatusText();
+    };
+    control.enabledProvider = ^BOOL {
+        return SPKGhostModeArmed();
+    };
+    return @[ armed, control ];
+}
 
 // App Switcher Privacy and Lock Instagram. The lock rows are disabled while the
 // device has no passcode: there would be nothing to unlock with.
@@ -263,6 +335,7 @@ static SPKSetting *SPKPerAccountSharedEntry(NSString *title, UIImage *icon, NSSt
                                 SPKL(@"GENERAL_BROWSER_LINKS_HELP")),
         ],
                         nil),
+        SPKTopicSection(SPKL(@"GENERAL_GHOST_HEADER"), SPKGeneralGhostRows(), SPKL(@"GENERAL_GHOST_FOOTER")),
         SPKTopicSection(SPKL(@"GENERAL_PRIVACY_HEADER"), SPKGeneralPrivacyRows(), nil),
         SPKTopicSection(SPKL(@"GENERAL_SHARING_HEADER"), @[
             SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"GENERAL_SHARING_HIDE_CREATE_GROUP_BUTTON_TITLE")

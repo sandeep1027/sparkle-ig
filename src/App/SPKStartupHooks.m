@@ -7,6 +7,7 @@
 #import "SPKStabilityGuard.h"
 #import "../Features/Tools/SPKNetworkInterceptor.h"
 #import "../Features/General/AppPrivacy.h"
+#import "../Features/General/GhostMode.h"
 
 FOUNDATION_EXPORT void SPKInstallLiquidGlassHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallNativeTabBarHooksIfEnabled(void);
@@ -173,10 +174,15 @@ static void SPKInstallEssentialAccessHooks(void) {
 // can be skipped at launch from Settings > Tools > Hook Bisect. Feature prefs
 // can't do this: most installers ignore their pref and install unconditionally,
 // leaving the swizzle (and its per-layout work) in place with the feature "off".
+// While an installer runs, an armed ghost mode makes the seen and typing settings
+// read as on, so their hooks exist even when the settings themselves are off.
 #define SPK_INSTALL(installer)                                    \
     do {                                                          \
-        if (!SPKHookBisectShouldSkipInstaller(#installer))        \
+        if (!SPKHookBisectShouldSkipInstaller(#installer)) {      \
+            SPKGhostModeBeginInstall();                           \
             installer();                                          \
+            SPKGhostModeEndInstall();                             \
+        }                                                         \
     } while (0)
 
 void SPKInstallLaunchCriticalHooks(void) {

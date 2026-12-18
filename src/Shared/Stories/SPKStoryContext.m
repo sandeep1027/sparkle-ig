@@ -4,6 +4,7 @@
 #import <objc/message.h>
 #import <objc/runtime.h>
 
+#import "../../Features/General/GhostMode.h"
 #import "../../Networking/SPKInstagramAPI.h"
 #import "../../Shared/UI/SPKMediaChrome.h"
 #import "../../Shared/UI/SPKUserListViewController.h"
@@ -773,6 +774,9 @@ BOOL SPKStoryManualSeenListContainsUser(NSString *pk, BOOL manualSeenEnabled) {
 }
 
 BOOL SPKStoryManualSeenAppliesToContext(SPKStoryContext *context) {
+    // Ghost mode covers every person, including the ones the Excluded list exempts.
+    if (SPKGhostModeActive())
+        return YES;
     BOOL manualSeenEnabled = SPKStoryManualSeenEnabled();
     NSString *pk = SPKStoryUserPKFromMediaObject(context.media);
     BOOL listed = SPKStoryManualSeenListContainsUser(pk, manualSeenEnabled);
