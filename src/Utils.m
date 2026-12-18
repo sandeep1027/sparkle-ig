@@ -1169,6 +1169,9 @@ static BOOL SPKPrefIsGlobalKey(NSString *key) {
             @"general_ghost_until",
             // Focus profiles are one install-wide state, and arming them keeps hooks
             // installed at launch, so none of it is namespaced per account.
+            @"interface_theme_name",
+            @"interface_theme_custom_hex",
+            @"interface_appearance_presets",
             @"general_bedtime_enabled",
             @"general_bedtime_start",
             @"general_bedtime_end",

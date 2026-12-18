@@ -5,6 +5,7 @@
 #import "../../App/SPKStabilityGuard.h"
 #import "../../InstagramHeaders.h"
 #import "../../Utils.h"
+#import "../../Features/Interface/ThemeColors.h"
 
 // OLED dark mode: Instagram's dark grays become pure black, and its raised
 // surfaces become darker neutral grays.
@@ -67,6 +68,33 @@ static const SPKOLEDMapping kSPKOLEDMappings[] = {
     {0x55606C, 0x5E5E5E},
 };
 
+// Theme colors. When a theme is chosen, the neutral grays above are replaced by the
+// theme's background and by lighter mixes of it, one per step, so the whole stack of
+// surfaces keeps its relative brightness but takes the theme's hue. With no theme
+// the neutral value comes straight back.
+static uint32_t SPKOLEDThemeTarget(uint32_t neutral) {
+    static BOOL themed;
+    static uint32_t background;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        uint32_t rgb = 0;
+        themed = SPKThemeParseHex(SPKThemeEffectiveHex(), &rgb);
+        background = rgb;
+    });
+    if (!themed)
+        return neutral;
+    switch (neutral) {
+    case 0x000000: return background;
+    case 0x1A1A1A: return SPKThemeMixWithWhite(background, 0.08);
+    case 0x242424: return SPKThemeMixWithWhite(background, 0.12);
+    case 0x333333: return SPKThemeMixWithWhite(background, 0.18);
+    case 0x383838: return SPKThemeMixWithWhite(background, 0.21);
+    case 0x4E4E4E: return SPKThemeMixWithWhite(background, 0.30);
+    case 0x5E5E5E: return SPKThemeMixWithWhite(background, 0.37);
+    default: return neutral;
+    }
+}
+
 static inline uint32_t SPKOLEDChannel(CGFloat value) {
     return (uint32_t)lround(MIN(MAX(value, 0.0), 1.0) * 255.0);
 }
@@ -79,7 +107,7 @@ static __thread uint32_t sSPKOLEDLastSource;
 static int SPKOLEDMapRGB(uint32_t rgb, uint32_t *outRGB) {
     for (size_t i = 0; i < sizeof(kSPKOLEDMappings) / sizeof(kSPKOLEDMappings[0]); i++) {
         if (kSPKOLEDMappings[i].from == rgb) {
-            *outRGB = kSPKOLEDMappings[i].to;
+            *outRGB = SPKOLEDThemeTarget(kSPKOLEDMappings[i].to);
             return 1;
         }
     }
@@ -93,7 +121,7 @@ static int SPKOLEDMapRGB(uint32_t rgb, uint32_t *outRGB) {
     if (rgb == 0x3C3C43 || r8 > g8 || g8 > b8 || b8 > 0x48 || b8 - r8 < 3 || b8 - r8 > 0x14)
         return 0;
     uint32_t luma = (299 * r8 + 587 * g8 + 114 * b8) / 1000;
-    *outRGB = luma < 0x15 ? 0x000000 : luma < 0x27 ? 0x1A1A1A : luma < 0x30 ? 0x242424 : 0x333333;
+    *outRGB = SPKOLEDThemeTarget(luma < 0x15 ? 0x000000 : luma < 0x27 ? 0x1A1A1A : luma < 0x30 ? 0x242424 : 0x333333);
     return 2;
 }
 
@@ -592,7 +620,8 @@ static void SPKOLEDFlagAlertSurfaces(UIView *view, UIView *skip, NSUInteger dept
     NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
     if ([defaults boolForKey:@"tools_disable_all"] || SPKStabilityGuardIsSafeStartupMode())
         return;
-    if (![defaults boolForKey:@"interface_oled_dark_mode"])
+    // A chosen theme color runs on the same engine, with or without OLED dark mode.
+    if (![defaults boolForKey:@"interface_oled_dark_mode"] && SPKThemeEffectiveHex().length == 0)
         return;
     %init(SPKOLEDDarkModeHooks);
     if (NSClassFromString(@"UIPlaceholderColor"))
@@ -609,7 +638,7 @@ static void SPKOLEDFlagAlertSurfaces(UIView *view, UIView *skip, NSUInteger dept
 void SPKInstallOLEDDarkModeHooksIfEnabled(void) {
     static dispatch_once_t once;
     dispatch_once(&once, ^{
-        if (![NSUserDefaults.standardUserDefaults boolForKey:@"interface_oled_dark_mode"])
+        if (![NSUserDefaults.standardUserDefaults boolForKey:@"interface_oled_dark_mode"] && SPKThemeEffectiveHex().length == 0)
             return;
         Class sheetClass = NSClassFromString(@"IGActionSheetController");
         if (sheetClass)

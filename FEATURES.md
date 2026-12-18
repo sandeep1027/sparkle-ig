@@ -139,6 +139,9 @@ One page for the whole tab bar, with a live preview of the bar you are building:
   - A font family is matched per weight, so bold text stays bold if the family ships a bold face, and falls back to the nearest weight it does ship. Italic requests fall back to the upright face when there is no italic.
   - Restart to apply everywhere: text already on screen keeps the font it was built with. Deleting the last file of the font in use falls back to the default.
   - Shared by every account on the device, since fonts are resolved before Instagram knows which account is signed in.
+- **Theme Color** *(restart)*: Replaces Instagram's dark background with a ready-made color (Midnight, Ocean, Forest, Plum, Rose, Coffee) or your own. Raised surfaces, chips and separators are mixed up from it with white, so the whole stack keeps its relative brightness and takes the theme's hue. Dark mode only, and it works with or without OLED Dark Mode. A solid color only: gradients and per-tab colors are not offered.
+- **Custom Color**: Opens the system color picker for the Custom theme.
+- **Save Look as Preset**, **Apply Preset**, **Delete Preset** *(restart)*: Saves the current look (OLED Dark Mode, Black Glass, theme color, Liquid Glass, native tab bar and scroll edge) under a name and brings it back in one step. Applying a preset restores exactly that look, including settings it left at their default.
 - **OLED Dark Mode**: Makes Instagram's dark mode pure black. **(restart)**
   - Backgrounds and sheets (comments, sharing, the map) become pure black. A few elements, such as message bubbles, search fields, and image placeholders, stay a neutral dark gray a shade lighter than the background, so they remain visible.
   - Only applies while Instagram is in dark mode; light mode is untouched.

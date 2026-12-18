@@ -1,3 +1,4 @@
+#import "../Features/Interface/ThemeColors.h"
 #import "SPKSettingsInfoSheetViewController.h"
 #import "SPKNewBadges.h"
 #import "SPKStrings.h"
@@ -326,6 +327,15 @@ UIMenu *SPKHiddenChatsRevealResetMenu(void) {
         SPKMenuCommand(SPKL(@"MENU_APP_BACKGROUNDED"), nil, nil, @"msgs_hidden_chats_reveal_reset", @"background", NO),
         SPKMenuCommand(SPKL(@"MENU_MANUALLY"), nil, nil, @"msgs_hidden_chats_reveal_reset", @"never", NO)
     ]];
+}
+
+UIMenu *SPKThemeMenu(void) {
+    NSMutableArray<UIMenuElement *> *commands = [NSMutableArray array];
+    [commands addObject:SPKMenuCommand(SPKL(@"MENU_OFF"), nil, nil, kSPKThemeNameKey, @"off", YES)];
+    for (NSDictionary *theme in SPKThemeNamedThemes())
+        [commands addObject:SPKMenuCommand(theme[@"title"], nil, nil, kSPKThemeNameKey, theme[@"id"], YES)];
+    [commands addObject:SPKMenuCommand(SPKL(@"INTERFACE_THEME_CUSTOM"), nil, nil, kSPKThemeNameKey, @"custom", YES)];
+    return [UIMenu menuWithChildren:commands];
 }
 
 /// Every hour of the day, titled the way the device writes it ("11 PM" or "23").

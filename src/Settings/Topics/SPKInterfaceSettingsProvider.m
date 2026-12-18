@@ -11,7 +11,9 @@
 #import "../../Shared/Navigation/SPKTabConfiguration.h"
 #import "../SPKTabEditorViewController.h"
 #import "SPKNotificationSettingsProvider.h"
+#import "../../Features/Interface/AppearancePresets.h"
 #import "../../Features/Interface/SPKNativeTabBar.h"
+#import "../../Features/Interface/ThemeColors.h"
 
 // Opens the Notifications page with its live preview; search still indexes its rows.
 static SPKSetting *SPKNotificationsNavigationSetting(void) {
@@ -80,6 +82,99 @@ static NSString *SPKSystemTabBarBlackGlassFooter(void) {
     return SPKL(@"INTERFACE_APPEARANCE_OLED_BLACK_GLASS_SYSTEM_TAB_BAR_FOOTER");
 }
 
+static UIViewController *SPKThemePresenter(void) {
+    UIViewController *presenter = UIApplication.sharedApplication.keyWindow.rootViewController;
+    while (presenter.presentedViewController)
+        presenter = presenter.presentedViewController;
+    return presenter;
+}
+
+static void SPKThemePresentSheet(UIAlertController *sheet) {
+    UIViewController *presenter = SPKThemePresenter();
+    if (!presenter)
+        return;
+    sheet.popoverPresentationController.sourceView = presenter.view;
+    sheet.popoverPresentationController.sourceRect = CGRectMake(CGRectGetMidX(presenter.view.bounds), CGRectGetMidY(presenter.view.bounds), 1.0, 1.0);
+    [presenter presentViewController:sheet animated:YES completion:nil];
+}
+
+static void SPKThemeSavePresetTapped(void) {
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:SPKL(@"INTERFACE_PRESET_SAVE_PROMPT_TITLE")
+                                                                   message:SPKL(@"INTERFACE_PRESET_SAVE_PROMPT_MESSAGE")
+                                                            preferredStyle:UIAlertControllerStyleAlert];
+    [alert addTextFieldWithConfigurationHandler:^(UITextField *field) {
+        field.placeholder = SPKL(@"INTERFACE_PRESET_SAVE_PLACEHOLDER");
+    }];
+    __weak UIAlertController *weakAlert = alert;
+    [alert addAction:[UIAlertAction actionWithTitle:SPKL(@"INTERFACE_PRESET_SAVE_BUTTON")
+                                              style:UIAlertActionStyleDefault
+                                            handler:^(__unused UIAlertAction *action) {
+                                                SPKAppearancePresetSaveCurrent(weakAlert.textFields.firstObject.text ?: @"");
+                                            }]];
+    [alert addAction:[UIAlertAction actionWithTitle:SPKL(@"ALERT_ACTION_CANCEL") style:UIAlertActionStyleCancel handler:nil]];
+    [SPKThemePresenter() presentViewController:alert animated:YES completion:nil];
+}
+
+static void SPKThemePickPreset(NSString *title, BOOL destructive, void (^choose)(NSString *name)) {
+    NSArray<NSString *> *names = SPKAppearancePresetNames();
+    UIAlertController *sheet = [UIAlertController alertControllerWithTitle:title
+                                                                   message:names.count ? nil : SPKL(@"INTERFACE_PRESET_NONE")
+                                                            preferredStyle:UIAlertControllerStyleActionSheet];
+    for (NSString *name in names) {
+        [sheet addAction:[UIAlertAction actionWithTitle:name
+                                                  style:destructive ? UIAlertActionStyleDestructive : UIAlertActionStyleDefault
+                                                handler:^(__unused UIAlertAction *action) {
+                                                    choose(name);
+                                                }]];
+    }
+    [sheet addAction:[UIAlertAction actionWithTitle:SPKL(@"ALERT_ACTION_CANCEL") style:UIAlertActionStyleCancel handler:nil]];
+    SPKThemePresentSheet(sheet);
+}
+
+static NSArray<SPKSetting *> *SPKThemeRows(void) {
+    SPKSetting *theme = SPKSettingWithHelp([SPKSetting menuCellWithTitle:SPKL(@"INTERFACE_THEME_TITLE")
+                                                                    icon:SPKSettingsIcon(@"moon")
+                                                                    menu:SPKThemeMenu()],
+                                           SPKL(@"INTERFACE_THEME_HELP"));
+
+    SPKSetting *customColor = [SPKSetting buttonCellWithTitle:SPKL(@"INTERFACE_THEME_CUSTOM_COLOR_TITLE")
+                                                     subtitle:@""
+                                                         icon:SPKSettingsIcon(@"moon")
+                                                       action:^{
+                                                           SPKThemePresentCustomColorPicker(SPKThemePresenter());
+                                                       }];
+    customColor.accessoryTextProvider = ^NSString * {
+        NSString *stored = [[NSUserDefaults standardUserDefaults] stringForKey:kSPKThemeCustomHexKey];
+        return SPKThemeParseHex(stored, NULL) ? [@"#" stringByAppendingString:[stored stringByReplacingOccurrencesOfString:@"#" withString:@""]] : @"";
+    };
+
+    SPKSetting *save = SPKSettingWithHelp([SPKSetting buttonCellWithTitle:SPKL(@"INTERFACE_PRESET_SAVE_TITLE")
+                                                                 subtitle:@""
+                                                                     icon:SPKSettingsIcon(@"layout")
+                                                                   action:^{
+                                                                       SPKThemeSavePresetTapped();
+                                                                   }],
+                                          SPKL(@"INTERFACE_PRESET_HELP"));
+    SPKSetting *apply = [SPKSetting buttonCellWithTitle:SPKL(@"INTERFACE_PRESET_APPLY_TITLE")
+                                               subtitle:@""
+                                                   icon:SPKSettingsIcon(@"layout")
+                                                 action:^{
+                                                     SPKThemePickPreset(SPKL(@"INTERFACE_PRESET_APPLY_TITLE"), NO, ^(NSString *name) {
+                                                         if (SPKAppearancePresetApply(name))
+                                                             [SPKUtils showRestartConfirmation];
+                                                     });
+                                                 }];
+    SPKSetting *remove = [SPKSetting buttonCellWithTitle:SPKL(@"INTERFACE_PRESET_DELETE_TITLE")
+                                                subtitle:@""
+                                                    icon:SPKSettingsIcon(@"layout")
+                                                  action:^{
+                                                      SPKThemePickPreset(SPKL(@"INTERFACE_PRESET_DELETE_TITLE"), YES, ^(NSString *name) {
+                                                          SPKAppearancePresetDelete(name);
+                                                      });
+                                                  }];
+    return @[ theme, customColor, save, apply, remove ];
+}
+
 @implementation SPKInterfaceSettingsProvider
 
 + (SPKSetting *)rootSetting {
@@ -92,6 +187,7 @@ static NSString *SPKSystemTabBarBlackGlassFooter(void) {
             SPKTabBarNavigationSetting(),
         ],
                         nil),
+        SPKTopicSection(SPKL(@"INTERFACE_THEME_HEADER"), SPKThemeRows(), SPKL(@"INTERFACE_THEME_FOOTER")),
         SPKTopicSection(SPKL(@"INTERFACE_APPEARANCE_HEADER"), @[
             ({
                 SPKSetting *appFont = [SPKSetting navigationCellWithTitle:SPKL(@"FONT_APP_FONT_TITLE")

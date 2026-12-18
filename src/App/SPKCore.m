@@ -198,6 +198,8 @@ static NSDictionary *SPKFeatureDefaults(void) {
         @"msgs_chat_filters" : @(NO),
         @"feed_keyword_filter" : @(NO),
         @"feed_keyword_filter_words" : @"",
+        @"interface_theme_name" : @"off",
+        @"interface_theme_custom_hex" : @"",
         @"general_bedtime_enabled" : @(NO),
         @"general_bedtime_start" : @"23",
         @"general_bedtime_end" : @"6",
