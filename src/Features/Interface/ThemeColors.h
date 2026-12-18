@@ -25,6 +25,16 @@ FOUNDATION_EXPORT BOOL SPKThemeParseHex(NSString *_Nullable hex, uint32_t *_Null
 /// Mixes `rgb` toward white by `amount` (0 to 1).
 FOUNDATION_EXPORT uint32_t SPKThemeMixWithWhite(uint32_t rgb, double amount);
 
+/// The seven surface steps for a theme selection ("off", a named theme id or "custom"),
+/// darkest first: background, raised surface, chip, separator, pressed fill, inactive
+/// dot and pill. With no theme this is Instagram's own dark palette, or the OLED one
+/// when OLED Dark Mode is on. Used by the live preview.
+FOUNDATION_EXPORT void SPKThemePaletteForSelection(NSString *_Nullable selection, uint32_t outPalette[7]);
+
+/// Opens the system color picker and stores the chosen color as RRGGBB under
+/// `hexKey`, then calls `didPick` on the main thread.
+FOUNDATION_EXPORT void SPKThemePresentColorPicker(UIViewController *presenter, NSString *hexKey, void (^_Nullable didPick)(void));
+
 /// Opens the color picker for the Custom theme. Choosing a color selects Custom and
 /// asks to restart.
 FOUNDATION_EXPORT void SPKThemePresentCustomColorPicker(UIViewController *presenter);

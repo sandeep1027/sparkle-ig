@@ -9,6 +9,7 @@
 #import "../Features/General/AppPrivacy.h"
 #import "../Features/General/BedtimeMode.h"
 #import "../Features/Interface/DayNight.h"
+#import "../Features/Interface/GradientTint.h"
 #import "../Features/General/GhostMode.h"
 
 FOUNDATION_EXPORT void SPKInstallLiquidGlassHooksIfEnabled(void);
@@ -200,6 +201,7 @@ void SPKInstallLaunchCriticalHooks(void) {
     SPKHookBisectSetCurrentSurface(@"Launch");
     SPK_INSTALL(SPKInstallBedtimeModeIfNeeded);
     SPK_INSTALL(SPKInstallDayNightIfNeeded);
+    SPK_INSTALL(SPKInstallGradientTintIfNeeded);
     // Installed first so requests made during startup are recorded. A no-op
     // unless recording is on.
     SPK_INSTALL(SPKNetworkInterceptorInstallIfEnabled);

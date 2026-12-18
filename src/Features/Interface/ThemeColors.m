@@ -1,5 +1,7 @@
 #import "ThemeColors.h"
 
+#import <objc/runtime.h>
+
 #import "SPKStrings.h"
 #import "../../Utils.h"
 
@@ -61,9 +63,38 @@ NSString *SPKThemeEffectiveHex(void) {
     return @"";
 }
 
-#pragma mark - Custom color picker
+void SPKThemePaletteForSelection(NSString *selection, uint32_t outPalette[7]) {
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    uint32_t background = 0;
+    BOOL themed = NO;
+    if ([selection isEqualToString:@"custom"]) {
+        themed = SPKThemeParseHex([defaults stringForKey:kSPKThemeCustomHexKey], &background);
+    } else if (selection.length > 0 && ![selection isEqualToString:@"off"]) {
+        for (NSDictionary *theme in SPKThemeNamedThemes()) {
+            if ([theme[@"id"] isEqualToString:selection])
+                themed = SPKThemeParseHex(theme[@"hex"], &background);
+        }
+    }
+    if (themed) {
+        static const double steps[7] = { 0.0, 0.08, 0.12, 0.18, 0.21, 0.30, 0.37 };
+        for (int i = 0; i < 7; i++)
+            outPalette[i] = steps[i] == 0.0 ? background : SPKThemeMixWithWhite(background, steps[i]);
+        return;
+    }
+    if ([defaults boolForKey:@"interface_oled_dark_mode"]) {
+        static const uint32_t oled[7] = { 0x000000, 0x1A1A1A, 0x242424, 0x333333, 0x383838, 0x4E4E4E, 0x5E5E5E };
+        memcpy(outPalette, oled, sizeof(oled));
+    } else {
+        static const uint32_t slate[7] = { 0x0B1014, 0x24292F, 0x2A3037, 0x343B43, 0x3A4048, 0x46505C, 0x55606C };
+        memcpy(outPalette, slate, sizeof(slate));
+    }
+}
+
+#pragma mark - Color picker
 
 @interface SPKThemePickerDelegate : NSObject <UIColorPickerViewControllerDelegate>
+@property (nonatomic, copy) NSString *hexKey;
+@property (nonatomic, copy, nullable) void (^didPick)(void);
 @end
 
 @implementation SPKThemePickerDelegate
@@ -73,28 +104,37 @@ NSString *SPKThemeEffectiveHex(void) {
     if (![viewController.selectedColor getRed:&r green:&g blue:&b alpha:&a])
         return;
     uint32_t rgb = ((uint32_t)lround(r * 255.0) << 16) | ((uint32_t)lround(g * 255.0) << 8) | (uint32_t)lround(b * 255.0);
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    [defaults setObject:[NSString stringWithFormat:@"%06X", rgb] forKey:kSPKThemeCustomHexKey];
-    [defaults setObject:@"custom" forKey:kSPKThemeNameKey];
-    [SPKUtils showRestartConfirmation];
+    [[NSUserDefaults standardUserDefaults] setObject:[NSString stringWithFormat:@"%06X", rgb] forKey:self.hexKey];
+    if (self.didPick)
+        self.didPick();
 }
 
 @end
 
-void SPKThemePresentCustomColorPicker(UIViewController *presenter) {
-    static SPKThemePickerDelegate *delegate;
-    if (!delegate)
-        delegate = [SPKThemePickerDelegate new];
+static const void *kSPKThemePickerDelegateKey = &kSPKThemePickerDelegateKey;
+
+void SPKThemePresentColorPicker(UIViewController *presenter, NSString *hexKey, void (^didPick)(void)) {
+    SPKThemePickerDelegate *delegate = [SPKThemePickerDelegate new];
+    delegate.hexKey = hexKey;
+    delegate.didPick = didPick;
     UIColorPickerViewController *picker = [[UIColorPickerViewController alloc] init];
     picker.supportsAlpha = NO;
     picker.delegate = delegate;
+    // The picker holds its delegate weakly, so the picker keeps it alive.
+    objc_setAssociatedObject(picker, kSPKThemePickerDelegateKey, delegate, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     uint32_t current = 0;
-    NSString *stored = [[NSUserDefaults standardUserDefaults] stringForKey:kSPKThemeCustomHexKey];
-    if (SPKThemeParseHex(stored, &current)) {
+    if (SPKThemeParseHex([[NSUserDefaults standardUserDefaults] stringForKey:hexKey], &current)) {
         picker.selectedColor = [UIColor colorWithRed:((current >> 16) & 0xFF) / 255.0
                                                green:((current >> 8) & 0xFF) / 255.0
                                                 blue:(current & 0xFF) / 255.0
                                                alpha:1.0];
     }
     [presenter presentViewController:picker animated:YES completion:nil];
+}
+
+void SPKThemePresentCustomColorPicker(UIViewController *presenter) {
+    SPKThemePresentColorPicker(presenter, kSPKThemeCustomHexKey, ^{
+        [[NSUserDefaults standardUserDefaults] setObject:@"custom" forKey:kSPKThemeNameKey];
+        [SPKUtils showRestartConfirmation];
+    });
 }

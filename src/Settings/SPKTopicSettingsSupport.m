@@ -1,5 +1,6 @@
 #import "../Features/Interface/AppearancePresets.h"
 #import "../Features/Interface/DayNight.h"
+#import "../Features/Interface/GradientTint.h"
 #import "../Features/Interface/ThemeColors.h"
 #import "SPKSettingsInfoSheetViewController.h"
 #import "SPKNewBadges.h"
@@ -328,6 +329,30 @@ UIMenu *SPKHiddenChatsRevealResetMenu(void) {
         SPKMenuCommand(SPKL(@"MENU_LEAVING_THE_INBOX"), nil, nil, @"msgs_hidden_chats_reveal_reset", @"leave_inbox", NO),
         SPKMenuCommand(SPKL(@"MENU_APP_BACKGROUNDED"), nil, nil, @"msgs_hidden_chats_reveal_reset", @"background", NO),
         SPKMenuCommand(SPKL(@"MENU_MANUALLY"), nil, nil, @"msgs_hidden_chats_reveal_reset", @"never", NO)
+    ]];
+}
+
+UIMenu *SPKGradientMenu(void) {
+    NSMutableArray<UIMenuElement *> *commands = [NSMutableArray array];
+    for (NSDictionary *gradient in SPKGradientNamedGradients())
+        [commands addObject:SPKMenuCommand(gradient[@"title"], nil, nil, kSPKGradientNameKey, gradient[@"id"], NO)];
+    [commands addObject:SPKMenuCommand(SPKL(@"INTERFACE_GRADIENT_CUSTOM"), nil, nil, kSPKGradientNameKey, @"custom", NO)];
+    return [UIMenu menuWithChildren:commands];
+}
+
+UIMenu *SPKGradientStrengthMenu(void) {
+    return [UIMenu menuWithChildren:@[
+        SPKMenuCommand(SPKL(@"INTERFACE_GRADIENT_STRENGTH_SUBTLE"), nil, nil, kSPKGradientStrengthKey, @"10", NO),
+        SPKMenuCommand(SPKL(@"INTERFACE_GRADIENT_STRENGTH_SOFT"), nil, nil, kSPKGradientStrengthKey, @"20", NO),
+        SPKMenuCommand(SPKL(@"INTERFACE_GRADIENT_STRENGTH_STRONG"), nil, nil, kSPKGradientStrengthKey, @"30", NO),
+        SPKMenuCommand(SPKL(@"INTERFACE_GRADIENT_STRENGTH_BOLD"), nil, nil, kSPKGradientStrengthKey, @"40", NO),
+    ]];
+}
+
+UIMenu *SPKGradientStartMenu(void) {
+    return [UIMenu menuWithChildren:@[
+        SPKMenuCommand(SPKL(@"INTERFACE_GRADIENT_START_TOP"), nil, nil, kSPKGradientStartKey, @"top", NO),
+        SPKMenuCommand(SPKL(@"INTERFACE_GRADIENT_START_BELOW"), nil, nil, kSPKGradientStartKey, @"below", NO),
     ]];
 }
 

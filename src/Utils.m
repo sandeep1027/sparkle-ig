@@ -1169,6 +1169,17 @@ static BOOL SPKPrefIsGlobalKey(NSString *key) {
             @"general_ghost_until",
             // Focus profiles are one install-wide state, and arming them keeps hooks
             // installed at launch, so none of it is namespaced per account.
+            @"interface_gradient_enabled",
+            @"interface_gradient_name",
+            @"interface_gradient_top",
+            @"interface_gradient_bottom",
+            @"interface_gradient_strength",
+            @"interface_gradient_start",
+            @"interface_gradient_tab_feed",
+            @"interface_gradient_tab_clips",
+            @"interface_gradient_tab_direct",
+            @"interface_gradient_tab_search",
+            @"interface_gradient_tab_profile",
             @"interface_daynight_mode",
             @"interface_daynight_day_preset",
             @"interface_daynight_night_preset",

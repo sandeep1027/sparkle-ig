@@ -13,8 +13,10 @@
 #import "SPKNotificationSettingsProvider.h"
 #import "../../Features/Interface/AppearancePresets.h"
 #import "../../Features/Interface/DayNight.h"
+#import "../../Features/Interface/GradientTint.h"
 #import "../../Features/Interface/SPKNativeTabBar.h"
 #import "../../Features/Interface/ThemeColors.h"
+#import "../SPKThemePreviewViewController.h"
 
 // Opens the Notifications page with its live preview; search still indexes its rows.
 static SPKSetting *SPKNotificationsNavigationSetting(void) {
@@ -134,11 +136,69 @@ static void SPKThemePickPreset(NSString *title, BOOL destructive, void (^choose)
     SPKThemePresentSheet(sheet);
 }
 
+static SPKSetting *SPKGradientColorRow(NSString *title, NSString *hexKey) {
+    SPKSetting *row = [SPKSetting buttonCellWithTitle:title
+                                             subtitle:@""
+                                                 icon:SPKSettingsIcon(@"moon")
+                                               action:^{
+                                                   SPKThemePresentColorPicker(SPKThemePresenter(), hexKey, ^{
+                                                       [[NSUserDefaults standardUserDefaults] setObject:@"custom" forKey:kSPKGradientNameKey];
+                                                   });
+                                               }];
+    row.accessoryTextProvider = ^NSString * {
+        NSString *stored = [[NSUserDefaults standardUserDefaults] stringForKey:hexKey];
+        return SPKThemeParseHex(stored, NULL) ? [@"#" stringByAppendingString:[stored stringByReplacingOccurrencesOfString:@"#" withString:@""]] : @"";
+    };
+    row.enabledProvider = ^BOOL {
+        return [SPKUtils getBoolPref:kSPKGradientEnabledKey];
+    };
+    return row;
+}
+
+static NSArray<SPKSetting *> *SPKGradientRows(void) {
+    SPKSetting *enabled = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"INTERFACE_GRADIENT_TITLE")
+                                                                        icon:SPKSettingsIcon(@"moon")
+                                                                 defaultsKey:kSPKGradientEnabledKey],
+                                             SPKL(@"INTERFACE_GRADIENT_HELP"));
+    SPKSetting *gradient = [SPKSetting menuCellWithTitle:SPKL(@"INTERFACE_GRADIENT_COLORS_TITLE")
+                                                    icon:SPKSettingsIcon(@"moon")
+                                                    menu:SPKGradientMenu()];
+    SPKSetting *top = SPKGradientColorRow(SPKL(@"INTERFACE_GRADIENT_CUSTOM_TOP"), kSPKGradientTopKey);
+    SPKSetting *bottom = SPKGradientColorRow(SPKL(@"INTERFACE_GRADIENT_CUSTOM_BOTTOM"), kSPKGradientBottomKey);
+    SPKSetting *strength = [SPKSetting menuCellWithTitle:SPKL(@"INTERFACE_GRADIENT_STRENGTH_TITLE")
+                                                    icon:SPKSettingsIcon(@"eye_off")
+                                                    menu:SPKGradientStrengthMenu()];
+    SPKSetting *start = [SPKSetting menuCellWithTitle:SPKL(@"INTERFACE_GRADIENT_START_TITLE")
+                                                 icon:SPKSettingsIcon(@"layout")
+                                                 menu:SPKGradientStartMenu()];
+    NSMutableArray<SPKSetting *> *tabRows = [NSMutableArray array];
+    for (NSDictionary *tab in SPKGradientTabs()) {
+        [tabRows addObject:[SPKSetting switchCellWithTitle:tab[@"title"]
+                                               defaultsKey:[kSPKGradientTabKeyPrefix stringByAppendingString:tab[@"id"]]]];
+    }
+    SPKSetting *tabs = [SPKSetting navigationCellWithTitle:SPKL(@"INTERFACE_GRADIENT_TABS_TITLE")
+                                                  subtitle:@""
+                                                      icon:SPKSettingsIcon(@"layout")
+                                               navSections:@[ SPKTopicSection(SPKL(@"INTERFACE_GRADIENT_TABS_TITLE"), tabRows, SPKL(@"INTERFACE_GRADIENT_TABS_FOOTER")) ]];
+    for (SPKSetting *row in @[ gradient, strength, start, tabs ]) {
+        row.enabledProvider = ^BOOL {
+            return [SPKUtils getBoolPref:kSPKGradientEnabledKey];
+        };
+    }
+    return @[ enabled, gradient, top, bottom, strength, start, tabs ];
+}
+
 static NSArray<SPKSetting *> *SPKThemeRows(void) {
     SPKSetting *theme = SPKSettingWithHelp([SPKSetting menuCellWithTitle:SPKL(@"INTERFACE_THEME_TITLE")
                                                                     icon:SPKSettingsIcon(@"moon")
                                                                     menu:SPKThemeMenu()],
                                            SPKL(@"INTERFACE_THEME_HELP"));
+
+    SPKSetting *preview = SPKSettingWithHelp([SPKSetting navigationCellWithTitle:SPKL(@"INTERFACE_PREVIEW_TITLE")
+                                                                        subtitle:nil
+                                                                            icon:SPKSettingsIcon(@"layout")
+                                                                  viewController:[[SPKThemePreviewViewController alloc] init]],
+                                             SPKL(@"INTERFACE_PREVIEW_HELP"));
 
     SPKSetting *customColor = [SPKSetting buttonCellWithTitle:SPKL(@"INTERFACE_THEME_CUSTOM_COLOR_TITLE")
                                                      subtitle:@""
@@ -211,7 +271,7 @@ static NSArray<SPKSetting *> *SPKThemeRows(void) {
             return [[SPKUtils getStringPref:kSPKDayNightModeKey] isEqualToString:@"schedule"];
         };
     }
-    return @[ theme, customColor, parts, save, apply, remove, mode, dayPreset, nightPreset, nightFrom, nightUntil ];
+    return @[ theme, preview, customColor, parts, save, apply, remove, mode, dayPreset, nightPreset, nightFrom, nightUntil ];
 }
 
 @implementation SPKInterfaceSettingsProvider
@@ -227,6 +287,7 @@ static NSArray<SPKSetting *> *SPKThemeRows(void) {
         ],
                         nil),
         SPKTopicSection(SPKL(@"INTERFACE_THEME_HEADER"), SPKThemeRows(), SPKL(@"INTERFACE_THEME_FOOTER")),
+        SPKTopicSection(SPKL(@"INTERFACE_GRADIENT_HEADER"), SPKGradientRows(), SPKL(@"INTERFACE_GRADIENT_FOOTER")),
         SPKTopicSection(SPKL(@"INTERFACE_APPEARANCE_HEADER"), @[
             ({
                 SPKSetting *appFont = [SPKSetting navigationCellWithTitle:SPKL(@"FONT_APP_FONT_TITLE")
