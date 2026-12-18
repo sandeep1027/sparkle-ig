@@ -576,6 +576,10 @@
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_HELP" = "Akış logosunda Instagram'ın uygulama simgesi seçicisini açan hareketi kapatır.";
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_TITLE" = "Uygulama Simgesi Hareketini Devre Dışı Bırak";
 "FEED_LAYOUT_HEADER" = "Yerleşim";
+"FEED_LAYOUT_HIDDEN_WORDS_HELP" = "Removes posts from the feed whose caption contains one of your words. Matching ignores capital letters and accents, and finds the word inside longer ones. Needs a restart to take effect the first time.";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER" = "word, another word";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE" = "Words";
+"FEED_LAYOUT_HIDDEN_WORDS_TITLE" = "Hidden Words";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_HELP" = "Tüm gönderileri gizler ve yalnızca akış başlığını bırakır.";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_TITLE" = "Tüm Akışı Gizle";
 "FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP" = "Meta'nın kendi ürünlerine ait tanıtımları akıştan kaldırır; örneğin Meta Verified teklifleri ve önerilen Facebook sayfaları.";

@@ -83,6 +83,15 @@ static NSArray<SPKSetting *> *SPKFeedHeaderDestinationSwitches(void) {
                                            icon:SPKSettingsIcon(@"ads")
                                     defaultsKey:@"feed_hide_meta_promotions"],
                                SPKL(@"FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP")),
+            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"FEED_LAYOUT_HIDDEN_WORDS_TITLE")
+                                           icon:SPKSettingsIcon(@"text")
+                                    defaultsKey:@"feed_keyword_filter"
+                                requiresRestart:YES],
+                               SPKL(@"FEED_LAYOUT_HIDDEN_WORDS_HELP")),
+            [SPKSetting textFieldCellWithTitle:SPKL(@"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE")
+                                   placeholder:SPKL(@"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER")
+                                  keyboardType:UIKeyboardTypeDefault
+                                   defaultsKey:@"feed_keyword_filter_words"],
             SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"FEED_LAYOUT_HIDE_REPOST_BUTTON_TITLE")
                                            icon:SPKSettingsIcon(@"repost")
                                     defaultsKey:@"feed_hide_repost_btn"

@@ -576,6 +576,10 @@
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_HELP" = "フィードのロゴを操作するとInstagramのアプリアイコン選択が開く動作を無効にします。";
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_TITLE" = "アプリアイコンジェスチャーを無効化";
 "FEED_LAYOUT_HEADER" = "レイアウト";
+"FEED_LAYOUT_HIDDEN_WORDS_HELP" = "Removes posts from the feed whose caption contains one of your words. Matching ignores capital letters and accents, and finds the word inside longer ones. Needs a restart to take effect the first time.";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER" = "word, another word";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE" = "Words";
+"FEED_LAYOUT_HIDDEN_WORDS_TITLE" = "Hidden Words";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_HELP" = "すべての投稿を非表示にし、フィードのヘッダーだけを残します。";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_TITLE" = "フィード全体を非表示";
 "FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP" = "Meta VerifiedのオファーやおすすめのFacebookページなど、Meta自社製品のプロモーションをフィードから削除します。";

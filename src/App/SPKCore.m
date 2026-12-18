@@ -196,6 +196,8 @@ static NSDictionary *SPKFeatureDefaults(void) {
         @"general_app_lock" : @(NO),
         @"general_app_lock_delay" : @"0",
         @"msgs_chat_filters" : @(NO),
+        @"feed_keyword_filter" : @(NO),
+        @"feed_keyword_filter_words" : @"",
         @"general_ghost_armed" : @(NO),
         @"general_ghost_until" : @(0),
         @"msgs_auto_save_filter_mode" : @"all",

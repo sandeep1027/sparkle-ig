@@ -176,6 +176,7 @@ One page for the whole tab bar, with a live preview of the bar you are building:
 - **Disable App Icon Gesture**: Stops the feed header logo long-press from opening Instagram's app icon picker (Sparkle has its own under Settings).
 - **Hide Stories Tray**, **Hide Entire Feed**, **Hide Suggested Posts**, **Hide Suggested Accounts**, **Hide Suggested Reels**, **Hide Suggested Threads**.
 - **Hide Meta Promotions**: Removes Meta's promotions for its own products from the feed, such as Meta Verified offers and suggested Facebook pages.
+- **Hidden Words** *(restart)* + **Words**: Removes posts from the feed whose caption contains one of the words you list, separated by commas or new lines. Matching ignores capital letters and accents and also finds a word inside longer ones. It checks captions only, not comments or usernames.
 - **Hide Repost Button**: Removes the repost button from posts. **(restart)**
 
 ### Metrics

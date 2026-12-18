@@ -2,6 +2,7 @@
 #import "../../InstagramHeaders.h"
 #import "../../Utils.h"
 #import "../../App/SPKPerfMeter.h"
+#import "../../Shared/ActionButton/ActionButtonLookupUtils.h"
 #import <objc/runtime.h>
 
 typedef NS_ENUM(NSInteger, SPKFeedFilterSurface) {
@@ -75,12 +76,55 @@ static void SPKStoryAdBlockingLogClassAvailability(void) {
     }
 }
 
+// Hidden words: posts whose caption contains one of the user's words are dropped from
+// the list. The setting is a comma or line separated string, parsed once per change.
+static NSArray<NSString *> *SPKFeedHiddenWords(void) {
+    if (![SPKUtils getBoolPref:@"feed_keyword_filter"])
+        return nil;
+    NSString *raw = [SPKUtils getStringPref:@"feed_keyword_filter_words"];
+    static NSString *cachedRaw;
+    static NSArray<NSString *> *cachedWords;
+    if (raw.length == 0)
+        return nil;
+    if (cachedRaw && [cachedRaw isEqualToString:raw])
+        return cachedWords;
+    NSMutableArray<NSString *> *words = [NSMutableArray array];
+    NSMutableCharacterSet *separators = [NSMutableCharacterSet newlineCharacterSet];
+    [separators addCharactersInString:@",;"];
+    for (NSString *part in [raw componentsSeparatedByCharactersInSet:separators]) {
+        NSString *word = [part stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+        if (word.length > 0)
+            [words addObject:word];
+    }
+    cachedRaw = [raw copy];
+    cachedWords = words.count ? words.copy : nil;
+    return cachedWords;
+}
+
+static BOOL SPKFeedMediaCaptionHasHiddenWord(id media, NSArray<NSString *> *words) {
+    NSString *caption = SPKCaptionFromMediaObject(media);
+    if (caption.length == 0)
+        return NO;
+    for (NSString *word in words) {
+        if ([caption rangeOfString:word options:NSCaseInsensitiveSearch | NSDiacriticInsensitiveSearch].location != NSNotFound)
+            return YES;
+    }
+    return NO;
+}
+
 static NSArray *removeItemsInList(NSArray *list, SPKFeedFilterSurface surface) {
     BOOL isFeed = surface == SPKFeedFilterSurfaceFeed;
     NSArray *originalObjs = list;
     NSMutableArray *filteredObjs = [NSMutableArray arrayWithCapacity:[originalObjs count]];
+    NSArray<NSString *> *hiddenWords = SPKFeedHiddenWords();
 
     for (id obj in originalObjs) {
+        // Hidden words
+        if (hiddenWords && [obj isKindOfClass:%c(IGMedia)] && SPKFeedMediaCaptionHasHiddenWord(obj, hiddenWords)) {
+            SPKLog(@"General", @"[Sparkle] Hiding post with a hidden word");
+            continue;
+        }
+
         // Remove suggested posts
         if (isFeed && [SPKUtils getBoolPref:@"feed_hide_suggested_posts"]) {
 
@@ -509,6 +553,7 @@ static BOOL SPKAnyFeedFilteringPrefEnabled(void) {
              @"feed_hide_meta_promotions",
              @"feed_hide_stories_tray",
              @"feed_hide_entire_feed",
+             @"feed_keyword_filter",
              @"reels_prevent_doom_scroll"
          ]) {
         if ([SPKUtils getBoolPref:key]) {

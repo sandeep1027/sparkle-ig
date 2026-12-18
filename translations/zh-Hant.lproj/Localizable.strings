@@ -576,6 +576,10 @@
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_HELP" = "停用動態消息中開啟 Instagram App 圖示選擇器的標誌手勢。";
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_TITLE" = "停用 App 圖示手勢";
 "FEED_LAYOUT_HEADER" = "版面配置";
+"FEED_LAYOUT_HIDDEN_WORDS_HELP" = "Removes posts from the feed whose caption contains one of your words. Matching ignores capital letters and accents, and finds the word inside longer ones. Needs a restart to take effect the first time.";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER" = "word, another word";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE" = "Words";
+"FEED_LAYOUT_HIDDEN_WORDS_TITLE" = "Hidden Words";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_HELP" = "隱藏所有貼文，只保留動態消息的標題列。";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_TITLE" = "隱藏整個動態消息";
 "FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP" = "從動態中移除 Meta 為自家產品所做的推廣，例如 Meta Verified 優惠和推薦的 Facebook 專頁。";

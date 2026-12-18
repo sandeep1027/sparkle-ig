@@ -576,6 +576,10 @@
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_HELP" = "Отключает жест на логотипе ленты, который открывает выбор иконки приложения Instagram.";
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_TITLE" = "Отключить жест иконки приложения";
 "FEED_LAYOUT_HEADER" = "Макет";
+"FEED_LAYOUT_HIDDEN_WORDS_HELP" = "Removes posts from the feed whose caption contains one of your words. Matching ignores capital letters and accents, and finds the word inside longer ones. Needs a restart to take effect the first time.";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER" = "word, another word";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE" = "Words";
+"FEED_LAYOUT_HIDDEN_WORDS_TITLE" = "Hidden Words";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_HELP" = "Скрывает все публикации и оставляет только шапку ленты.";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_TITLE" = "Скрыть всю ленту";
 "FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP" = "Удаляет из ленты рекламу собственных продуктов Meta, например предложения Meta Verified и рекомендуемые страницы Facebook.";

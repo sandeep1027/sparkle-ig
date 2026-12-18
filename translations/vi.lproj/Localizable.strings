@@ -576,6 +576,10 @@
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_HELP" = "Tắt cử chỉ trên logo bảng tin vốn dùng để mở trình chọn biểu tượng ứng dụng của Instagram.";
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_TITLE" = "Tắt cử chỉ trên biểu tượng ứng dụng";
 "FEED_LAYOUT_HEADER" = "Bố cục";
+"FEED_LAYOUT_HIDDEN_WORDS_HELP" = "Removes posts from the feed whose caption contains one of your words. Matching ignores capital letters and accents, and finds the word inside longer ones. Needs a restart to take effect the first time.";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER" = "word, another word";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE" = "Words";
+"FEED_LAYOUT_HIDDEN_WORDS_TITLE" = "Hidden Words";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_HELP" = "Ẩn tất cả bài viết và chỉ giữ lại phần đầu Trang chủ.";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_TITLE" = "Ẩn toàn bộ Bảng tin";
 "FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP" = "Xóa khỏi bảng feed các nội dung Meta quảng bá sản phẩm của chính mình, như ưu đãi Meta Verified và trang Facebook được đề xuất.";

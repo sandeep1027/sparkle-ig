@@ -576,6 +576,10 @@
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_HELP" = "उस फीड लोगो जेस्चर को रोकता है जो Instagram का ऐप आइकन चयनकर्ता खोलता है।";
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_TITLE" = "ऐप आइकन जेस्चर अक्षम करें";
 "FEED_LAYOUT_HEADER" = "लेआउट";
+"FEED_LAYOUT_HIDDEN_WORDS_HELP" = "Removes posts from the feed whose caption contains one of your words. Matching ignores capital letters and accents, and finds the word inside longer ones. Needs a restart to take effect the first time.";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER" = "word, another word";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE" = "Words";
+"FEED_LAYOUT_HIDDEN_WORDS_TITLE" = "Hidden Words";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_HELP" = "हर पोस्ट छिपा देता है और केवल फीड हेडर छोड़ता है।";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_TITLE" = "पूरे फीड को छिपाएं";
 "FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP" = "फ़ीड से Meta के अपने उत्पादों के प्रचार हटाता है, जैसे Meta Verified ऑफ़र और सुझाए गए Facebook पेज।";

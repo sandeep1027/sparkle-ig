@@ -576,6 +576,10 @@
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_HELP" = "Instagram의 앱 아이콘 선택기를 여는 피드 로고 제스처를 막습니다.";
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_TITLE" = "앱 아이콘 제스처 비활성화";
 "FEED_LAYOUT_HEADER" = "레이아웃";
+"FEED_LAYOUT_HIDDEN_WORDS_HELP" = "Removes posts from the feed whose caption contains one of your words. Matching ignores capital letters and accents, and finds the word inside longer ones. Needs a restart to take effect the first time.";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER" = "word, another word";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE" = "Words";
+"FEED_LAYOUT_HIDDEN_WORDS_TITLE" = "Hidden Words";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_HELP" = "모든 게시물을 숨기고 피드 헤더만 남깁니다.";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_TITLE" = "전체 피드 숨기기";
 "FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP" = "Meta Verified 혜택이나 추천 Facebook 페이지 등 Meta 자사 제품 프로모션을 피드에서 제거합니다.";

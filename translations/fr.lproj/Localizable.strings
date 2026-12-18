@@ -576,6 +576,10 @@
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_HELP" = "Désactive le geste sur le logo du fil qui ouvre le sélecteur d'icône d'Instagram.";
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_TITLE" = "Désactiver le geste d'icône d'app";
 "FEED_LAYOUT_HEADER" = "Disposition";
+"FEED_LAYOUT_HIDDEN_WORDS_HELP" = "Removes posts from the feed whose caption contains one of your words. Matching ignores capital letters and accents, and finds the word inside longer ones. Needs a restart to take effect the first time.";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER" = "word, another word";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE" = "Words";
+"FEED_LAYOUT_HIDDEN_WORDS_TITLE" = "Hidden Words";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_HELP" = "Masque toutes les publications et ne laisse que l'en-tête du fil.";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_TITLE" = "Masquer le fil entier";
 "FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP" = "Retire du fil les promotions de Meta pour ses propres produits, comme les offres Meta Verified et les pages Facebook suggérées.";

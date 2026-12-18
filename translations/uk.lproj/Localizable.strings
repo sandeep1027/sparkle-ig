@@ -576,6 +576,10 @@
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_HELP" = "Вимикає жест на логотипі стрічки, який відкриває вибір іконки застосунку Instagram.";
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_TITLE" = "Відключити жест іконки програми";
 "FEED_LAYOUT_HEADER" = "Макет";
+"FEED_LAYOUT_HIDDEN_WORDS_HELP" = "Removes posts from the feed whose caption contains one of your words. Matching ignores capital letters and accents, and finds the word inside longer ones. Needs a restart to take effect the first time.";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER" = "word, another word";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE" = "Words";
+"FEED_LAYOUT_HIDDEN_WORDS_TITLE" = "Hidden Words";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_HELP" = "Приховує всі дописи й лишає тільки шапку стрічки.";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_TITLE" = "Приховати всю стрічку";
 "FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP" = "Прибирає зі стрічки рекламу власних продуктів Meta, як-от пропозиції Meta Verified і рекомендовані сторінки Facebook.";

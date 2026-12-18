@@ -576,6 +576,10 @@
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_HELP" = "Dezactivează gestul pe sigla feedului care deschide selectorul de pictogramă al Instagram.";
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_TITLE" = "Dezactivare gest pictogramă aplicație";
 "FEED_LAYOUT_HEADER" = "Aspect";
+"FEED_LAYOUT_HIDDEN_WORDS_HELP" = "Removes posts from the feed whose caption contains one of your words. Matching ignores capital letters and accents, and finds the word inside longer ones. Needs a restart to take effect the first time.";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER" = "word, another word";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE" = "Words";
+"FEED_LAYOUT_HIDDEN_WORDS_TITLE" = "Hidden Words";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_HELP" = "Ascunde toate postările și lasă doar antetul feedului.";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_TITLE" = "Ascunde feed complet";
 "FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP" = "Elimină din feed promoțiile Meta pentru propriile produse, cum ar fi ofertele Meta Verified și paginile Facebook sugerate.";

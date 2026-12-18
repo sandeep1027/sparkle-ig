@@ -576,6 +576,10 @@
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_HELP" = "Zatrzymuje gest logo na kanale otwierający wybór ikony aplikacji Instagrama.";
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_TITLE" = "Wyłącz gest ikony aplikacji";
 "FEED_LAYOUT_HEADER" = "Układ";
+"FEED_LAYOUT_HIDDEN_WORDS_HELP" = "Removes posts from the feed whose caption contains one of your words. Matching ignores capital letters and accents, and finds the word inside longer ones. Needs a restart to take effect the first time.";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER" = "word, another word";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE" = "Words";
+"FEED_LAYOUT_HIDDEN_WORDS_TITLE" = "Hidden Words";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_HELP" = "Ukrywa wszystkie posty i zostawia tylko nagłówek kanału.";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_TITLE" = "Ukryj cały kanał";
 "FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP" = "Usuwa z kanału promocje własnych produktów Meta, takie jak oferty Meta Verified i proponowane strony na Facebooku.";

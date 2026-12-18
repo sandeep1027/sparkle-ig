@@ -576,6 +576,10 @@
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_HELP" = "Απενεργοποιεί την κίνηση στο λογότυπο της ροής που ανοίγει τον επιλογέα εικονιδίου του Instagram.";
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_TITLE" = "Απενεργοποίηση Χειρονομίας Εικονιδίου Εφαρμογής";
 "FEED_LAYOUT_HEADER" = "Διάταξη";
+"FEED_LAYOUT_HIDDEN_WORDS_HELP" = "Removes posts from the feed whose caption contains one of your words. Matching ignores capital letters and accents, and finds the word inside longer ones. Needs a restart to take effect the first time.";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER" = "word, another word";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE" = "Words";
+"FEED_LAYOUT_HIDDEN_WORDS_TITLE" = "Hidden Words";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_HELP" = "Κρύβει όλες τις δημοσιεύσεις και αφήνει μόνο την κεφαλίδα της ροής.";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_TITLE" = "Απόκρυψη Ολόκληρης της Ροής";
 "FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP" = "Αφαιρεί από τη ροή τις προωθήσεις της Meta για τα δικά της προϊόντα, όπως προσφορές Meta Verified και προτεινόμενες σελίδες Facebook.";

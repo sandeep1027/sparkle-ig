@@ -576,6 +576,10 @@
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_HELP" = "停用动态标志上打开 Instagram 应用图标选择器的手势。";
 "FEED_LAYOUT_DISABLE_APP_ICON_GESTURE_TITLE" = "禁用应用图标手势";
 "FEED_LAYOUT_HEADER" = "布局";
+"FEED_LAYOUT_HIDDEN_WORDS_HELP" = "Removes posts from the feed whose caption contains one of your words. Matching ignores capital letters and accents, and finds the word inside longer ones. Needs a restart to take effect the first time.";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_PLACEHOLDER" = "word, another word";
+"FEED_LAYOUT_HIDDEN_WORDS_LIST_TITLE" = "Words";
+"FEED_LAYOUT_HIDDEN_WORDS_TITLE" = "Hidden Words";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_HELP" = "隐藏所有帖子，仅保留动态顶栏。";
 "FEED_LAYOUT_HIDE_ENTIRE_FEED_TITLE" = "隐藏整个动态";
 "FEED_LAYOUT_HIDE_META_PROMOTIONS_HELP" = "从动态中移除 Meta 为自家产品所做的推广，例如 Meta Verified 优惠和推荐的 Facebook 主页。";
