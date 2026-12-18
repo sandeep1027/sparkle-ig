@@ -958,6 +958,14 @@
 "GENERAL_APP_OPEN_MENU_ICON_HELP" = "Simbol yang ditampilkan pada setiap tombol aksi yang tindakan ketuk default-nya adalah Buka Menu.";
 "GENERAL_AUDIO_PAGE_DOWNLOAD_AUDIO_DOWNLOADS_DISABLED_TEXT" = "Unduhan audio dinonaktifkan";
 "GENERAL_AUDIO_PAGE_DOWNLOAD_COULD_NOT_FIND_AUDIO_URL_TEXT" = "URL audio tidak ditemukan";
+"GENERAL_BEDTIME_DIM_HELP" = "Darkens the screen a little as well while Bedtime Mode is on.";
+"GENERAL_BEDTIME_DIM_TITLE" = "Also Dim";
+"GENERAL_BEDTIME_ENABLED_HELP" = "Draws Instagram in grayscale during the hours you choose, so late-night scrolling is less rewarding to look at. It checks the time when you open the app and once a minute while you use it.";
+"GENERAL_BEDTIME_ENABLED_TITLE" = "Bedtime Mode";
+"GENERAL_BEDTIME_FOOTER" = "Between these hours Instagram is shown in grayscale. Alerts and sheets that Instagram opens in their own window keep their color.";
+"GENERAL_BEDTIME_FROM_TITLE" = "From";
+"GENERAL_BEDTIME_HEADER" = "Bedtime Mode";
+"GENERAL_BEDTIME_UNTIL_TITLE" = "Until";
 "GENERAL_BEHAVIOR_COPY_LINKS_WITHOUT_TRACKING_HELP" = "Menghapus pengidentifikasi pengguna dan pelacakan dari tautan yang disalin.";
 "GENERAL_BEHAVIOR_COPY_LINKS_WITHOUT_TRACKING_TITLE" = "Salin Tautan Tanpa Pelacakan";
 "GENERAL_BEHAVIOR_COPY_TEXT_HELP" = "Tekan lama teks yang didukung di seluruh Instagram untuk menyalinnya.";

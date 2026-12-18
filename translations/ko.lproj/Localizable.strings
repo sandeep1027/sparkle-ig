@@ -958,6 +958,14 @@
 "GENERAL_APP_OPEN_MENU_ICON_HELP" = "기본 탭 동작이 메뉴 열기로 설정된 모든 액션 버튼에 표시되는 아이콘입니다.";
 "GENERAL_AUDIO_PAGE_DOWNLOAD_AUDIO_DOWNLOADS_DISABLED_TEXT" = "오디오 다운로드 비활성화됨";
 "GENERAL_AUDIO_PAGE_DOWNLOAD_COULD_NOT_FIND_AUDIO_URL_TEXT" = "오디오 URL을 찾을 수 없음";
+"GENERAL_BEDTIME_DIM_HELP" = "Darkens the screen a little as well while Bedtime Mode is on.";
+"GENERAL_BEDTIME_DIM_TITLE" = "Also Dim";
+"GENERAL_BEDTIME_ENABLED_HELP" = "Draws Instagram in grayscale during the hours you choose, so late-night scrolling is less rewarding to look at. It checks the time when you open the app and once a minute while you use it.";
+"GENERAL_BEDTIME_ENABLED_TITLE" = "Bedtime Mode";
+"GENERAL_BEDTIME_FOOTER" = "Between these hours Instagram is shown in grayscale. Alerts and sheets that Instagram opens in their own window keep their color.";
+"GENERAL_BEDTIME_FROM_TITLE" = "From";
+"GENERAL_BEDTIME_HEADER" = "Bedtime Mode";
+"GENERAL_BEDTIME_UNTIL_TITLE" = "Until";
 "GENERAL_BEHAVIOR_COPY_LINKS_WITHOUT_TRACKING_HELP" = "복사한 링크에서 사용자 및 추적 식별자를 제거합니다.";
 "GENERAL_BEHAVIOR_COPY_LINKS_WITHOUT_TRACKING_TITLE" = "추적 없이 링크 복사";
 "GENERAL_BEHAVIOR_COPY_TEXT_HELP" = "Instagram에서 지원되는 텍스트를 길게 눌러 복사합니다.";

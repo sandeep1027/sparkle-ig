@@ -958,6 +958,14 @@
 "GENERAL_APP_OPEN_MENU_ICON_HELP" = "O símbolo mostrado em todo botão de ação cuja ação padrão é Abrir menu.";
 "GENERAL_AUDIO_PAGE_DOWNLOAD_AUDIO_DOWNLOADS_DISABLED_TEXT" = "Downloads de áudio desativados";
 "GENERAL_AUDIO_PAGE_DOWNLOAD_COULD_NOT_FIND_AUDIO_URL_TEXT" = "Não foi possível encontrar a URL do áudio";
+"GENERAL_BEDTIME_DIM_HELP" = "Darkens the screen a little as well while Bedtime Mode is on.";
+"GENERAL_BEDTIME_DIM_TITLE" = "Also Dim";
+"GENERAL_BEDTIME_ENABLED_HELP" = "Draws Instagram in grayscale during the hours you choose, so late-night scrolling is less rewarding to look at. It checks the time when you open the app and once a minute while you use it.";
+"GENERAL_BEDTIME_ENABLED_TITLE" = "Bedtime Mode";
+"GENERAL_BEDTIME_FOOTER" = "Between these hours Instagram is shown in grayscale. Alerts and sheets that Instagram opens in their own window keep their color.";
+"GENERAL_BEDTIME_FROM_TITLE" = "From";
+"GENERAL_BEDTIME_HEADER" = "Bedtime Mode";
+"GENERAL_BEDTIME_UNTIL_TITLE" = "Until";
 "GENERAL_BEHAVIOR_COPY_LINKS_WITHOUT_TRACKING_HELP" = "Remove os identificadores de usuário e de rastreamento dos links copiados.";
 "GENERAL_BEHAVIOR_COPY_LINKS_WITHOUT_TRACKING_TITLE" = "Copiar Links Sem Rastreamento";
 "GENERAL_BEHAVIOR_COPY_TEXT_HELP" = "Mantenha pressionado um texto compatível no Instagram para copiá-lo.";

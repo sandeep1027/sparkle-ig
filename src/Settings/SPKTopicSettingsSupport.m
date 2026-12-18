@@ -328,6 +328,20 @@ UIMenu *SPKHiddenChatsRevealResetMenu(void) {
     ]];
 }
 
+/// Every hour of the day, titled the way the device writes it ("11 PM" or "23").
+UIMenu *SPKBedtimeHourMenu(NSString *defaultsKey) {
+    NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+    formatter.dateFormat = [NSDateFormatter dateFormatFromTemplate:@"j" options:0 locale:NSLocale.currentLocale];
+    NSCalendar *calendar = [NSCalendar currentCalendar];
+    NSMutableArray<UIMenuElement *> *commands = [NSMutableArray arrayWithCapacity:24];
+    for (NSInteger hour = 0; hour < 24; hour++) {
+        NSDate *date = [calendar dateBySettingHour:hour minute:0 second:0 ofDate:[NSDate date] options:0];
+        NSString *title = date ? [formatter stringFromDate:date] : [NSString stringWithFormat:@"%ld", (long)hour];
+        [commands addObject:SPKMenuCommand(title, nil, nil, defaultsKey, [NSString stringWithFormat:@"%ld", (long)hour], NO)];
+    }
+    return [UIMenu menuWithChildren:commands];
+}
+
 UIMenu *SPKAppLockDelayMenu(void) {
     return [UIMenu menuWithChildren:@[
         SPKMenuCommand(SPKL(@"MENU_APP_LOCK_IMMEDIATELY"), nil, nil, @"general_app_lock_delay", @"0", NO),

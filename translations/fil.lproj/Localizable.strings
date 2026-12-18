@@ -958,6 +958,14 @@
 "GENERAL_APP_OPEN_MENU_ICON_HELP" = "Ang glyph na ipinapakita sa bawat action button na ang default tap action ay Open Menu.";
 "GENERAL_AUDIO_PAGE_DOWNLOAD_AUDIO_DOWNLOADS_DISABLED_TEXT" = "Naka-disable ang audio download";
 "GENERAL_AUDIO_PAGE_DOWNLOAD_COULD_NOT_FIND_AUDIO_URL_TEXT" = "Hindi mahanap ang audio URL";
+"GENERAL_BEDTIME_DIM_HELP" = "Darkens the screen a little as well while Bedtime Mode is on.";
+"GENERAL_BEDTIME_DIM_TITLE" = "Also Dim";
+"GENERAL_BEDTIME_ENABLED_HELP" = "Draws Instagram in grayscale during the hours you choose, so late-night scrolling is less rewarding to look at. It checks the time when you open the app and once a minute while you use it.";
+"GENERAL_BEDTIME_ENABLED_TITLE" = "Bedtime Mode";
+"GENERAL_BEDTIME_FOOTER" = "Between these hours Instagram is shown in grayscale. Alerts and sheets that Instagram opens in their own window keep their color.";
+"GENERAL_BEDTIME_FROM_TITLE" = "From";
+"GENERAL_BEDTIME_HEADER" = "Bedtime Mode";
+"GENERAL_BEDTIME_UNTIL_TITLE" = "Until";
 "GENERAL_BEHAVIOR_COPY_LINKS_WITHOUT_TRACKING_HELP" = "Inaalis ang user at tracking identifiers mula sa mga kinopyang link.";
 "GENERAL_BEHAVIOR_COPY_LINKS_WITHOUT_TRACKING_TITLE" = "Kopyahin ang mga Link Nang Walang Tracking";
 "GENERAL_BEHAVIOR_COPY_TEXT_HELP" = "I-long press ang suportadong text sa buong Instagram para kopyahin ito.";

@@ -958,6 +958,14 @@
 "GENERAL_APP_OPEN_MENU_ICON_HELP" = "Το σύμβολο που εμφανίζεται σε κάθε κουμπί ενέργειας του οποίου η προεπιλεγμένη ενέργεια είναι Άνοιγμα μενού.";
 "GENERAL_AUDIO_PAGE_DOWNLOAD_AUDIO_DOWNLOADS_DISABLED_TEXT" = "Οι λήψεις ήχου είναι απενεργοποιημένες";
 "GENERAL_AUDIO_PAGE_DOWNLOAD_COULD_NOT_FIND_AUDIO_URL_TEXT" = "Δεν ήταν δυνατό να βρεθεί το URL ήχου";
+"GENERAL_BEDTIME_DIM_HELP" = "Darkens the screen a little as well while Bedtime Mode is on.";
+"GENERAL_BEDTIME_DIM_TITLE" = "Also Dim";
+"GENERAL_BEDTIME_ENABLED_HELP" = "Draws Instagram in grayscale during the hours you choose, so late-night scrolling is less rewarding to look at. It checks the time when you open the app and once a minute while you use it.";
+"GENERAL_BEDTIME_ENABLED_TITLE" = "Bedtime Mode";
+"GENERAL_BEDTIME_FOOTER" = "Between these hours Instagram is shown in grayscale. Alerts and sheets that Instagram opens in their own window keep their color.";
+"GENERAL_BEDTIME_FROM_TITLE" = "From";
+"GENERAL_BEDTIME_HEADER" = "Bedtime Mode";
+"GENERAL_BEDTIME_UNTIL_TITLE" = "Until";
 "GENERAL_BEHAVIOR_COPY_LINKS_WITHOUT_TRACKING_HELP" = "Αφαιρεί τα αναγνωριστικά χρήστη και παρακολούθησης από τους αντιγραμμένους συνδέσμους.";
 "GENERAL_BEHAVIOR_COPY_LINKS_WITHOUT_TRACKING_TITLE" = "Αντιγραφή Συνδέσμων χωρίς Παρακολούθηση";
 "GENERAL_BEHAVIOR_COPY_TEXT_HELP" = "Πατήστε παρατεταμένα υποστηριζόμενο κείμενο σε όλο το Instagram για να το αντιγράψετε.";

@@ -10,6 +10,7 @@
 #import "../../Shared/MediaPreview/SPKFullScreenImageViewController.h"
 #import "../../Utils.h"
 #import "../../Features/General/AppPrivacy.h"
+#import "../../Features/General/BedtimeMode.h"
 #import "../../Features/General/FocusProfiles.h"
 #import "../../Features/General/GhostMode.h"
 #import "../../Features/General/HideMuse.h"
@@ -97,6 +98,31 @@ static void SPKFocusRowTapped(void) {
     sheet.popoverPresentationController.sourceView = presenter.view;
     sheet.popoverPresentationController.sourceRect = CGRectMake(CGRectGetMidX(presenter.view.bounds), CGRectGetMidY(presenter.view.bounds), 1.0, 1.0);
     [presenter presentViewController:sheet animated:YES completion:nil];
+}
+
+static NSArray<SPKSetting *> *SPKGeneralBedtimeRows(void) {
+    SPKSetting *enabled = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"GENERAL_BEDTIME_ENABLED_TITLE")
+                                                                        icon:SPKSettingsIcon(@"clock")
+                                                                 defaultsKey:kSPKBedtimeEnabledKey],
+                                             SPKL(@"GENERAL_BEDTIME_ENABLED_HELP"));
+    SPKSetting *from = SPKSettingApplySelectedMenuIcon([SPKSetting menuCellWithTitle:SPKL(@"GENERAL_BEDTIME_FROM_TITLE")
+                                                                                icon:SPKSettingsIcon(@"clock")
+                                                                                menu:SPKBedtimeHourMenu(kSPKBedtimeStartKey)],
+                                                       SPKSettingsIcon(@"clock"));
+    SPKSetting *until = SPKSettingApplySelectedMenuIcon([SPKSetting menuCellWithTitle:SPKL(@"GENERAL_BEDTIME_UNTIL_TITLE")
+                                                                                 icon:SPKSettingsIcon(@"clock")
+                                                                                 menu:SPKBedtimeHourMenu(kSPKBedtimeEndKey)],
+                                                        SPKSettingsIcon(@"clock"));
+    SPKSetting *dim = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"GENERAL_BEDTIME_DIM_TITLE")
+                                                                    icon:SPKSettingsIcon(@"eye_off")
+                                                             defaultsKey:kSPKBedtimeDimKey],
+                                         SPKL(@"GENERAL_BEDTIME_DIM_HELP"));
+    for (SPKSetting *row in @[ from, until, dim ]) {
+        row.enabledProvider = ^BOOL {
+            return [SPKUtils getBoolPref:kSPKBedtimeEnabledKey];
+        };
+    }
+    return @[ enabled, from, until, dim ];
 }
 
 static NSArray<SPKSetting *> *SPKGeneralFocusRows(void) {
@@ -404,6 +430,7 @@ static SPKSetting *SPKPerAccountSharedEntry(NSString *title, UIImage *icon, NSSt
                         nil),
         SPKTopicSection(SPKL(@"GENERAL_GHOST_HEADER"), SPKGeneralGhostRows(), SPKL(@"GENERAL_GHOST_FOOTER")),
         SPKTopicSection(SPKL(@"GENERAL_FOCUS_HEADER"), SPKGeneralFocusRows(), SPKL(@"GENERAL_FOCUS_FOOTER")),
+        SPKTopicSection(SPKL(@"GENERAL_BEDTIME_HEADER"), SPKGeneralBedtimeRows(), SPKL(@"GENERAL_BEDTIME_FOOTER")),
         SPKTopicSection(SPKL(@"GENERAL_PRIVACY_HEADER"), SPKGeneralPrivacyRows(), nil),
         SPKTopicSection(SPKL(@"GENERAL_SHARING_HEADER"), @[
             SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"GENERAL_SHARING_HIDE_CREATE_GROUP_BUTTON_TITLE")
