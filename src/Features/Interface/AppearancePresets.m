@@ -16,6 +16,7 @@ NSArray<NSDictionary<NSString *, NSString *> *> *SPKAppearancePresetParts(void) 
     return @[
         @{ @"id" : @"colors", @"title" : SPKL(@"INTERFACE_PRESET_PART_COLORS") },
         @{ @"id" : @"glass", @"title" : SPKL(@"INTERFACE_PRESET_PART_GLASS") },
+        @{ @"id" : @"gradient", @"title" : SPKL(@"INTERFACE_PRESET_PART_GRADIENT") },
         @{ @"id" : @"font", @"title" : SPKL(@"INTERFACE_PRESET_PART_FONT") },
         @{ @"id" : @"icon", @"title" : SPKL(@"INTERFACE_PRESET_PART_ICON") },
     ];
@@ -32,6 +33,12 @@ static NSArray<NSString *> *SPKAppearanceKeysForPart(NSString *partID) {
     }
     if ([partID isEqualToString:@"glass"]) {
         return @[ @"interface_liquid_glass_mode", @"interface_liquid_glass_tabbar_mode", @"interface_native_tab_bar", @"interface_scroll_edge_style" ];
+    }
+    if ([partID isEqualToString:@"gradient"]) {
+        return @[ @"interface_gradient_enabled", @"interface_gradient_name", @"interface_gradient_top", @"interface_gradient_bottom",
+                  @"interface_gradient_strength", @"interface_gradient_start",
+                  @"interface_gradient_tab_feed", @"interface_gradient_tab_clips", @"interface_gradient_tab_direct",
+                  @"interface_gradient_tab_search", @"interface_gradient_tab_profile" ];
     }
     if ([partID isEqualToString:@"font"])
         return @[ kSPKAppearanceFontKey ];

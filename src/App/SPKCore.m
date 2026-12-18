@@ -200,6 +200,7 @@ static NSDictionary *SPKFeatureDefaults(void) {
         @"feed_keyword_filter_words" : @"",
         @"interface_preset_part_colors" : @(YES),
         @"interface_preset_part_glass" : @(YES),
+        @"interface_preset_part_gradient" : @(YES),
         @"interface_preset_part_font" : @(YES),
         @"interface_preset_part_icon" : @(YES),
         @"interface_gradient_enabled" : @(NO),

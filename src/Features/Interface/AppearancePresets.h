@@ -8,6 +8,7 @@ NS_ASSUME_NONNULL_BEGIN
 ///
 ///   colors   OLED dark mode, Black Glass and the theme color
 ///   glass    Liquid Glass, the tab bar's glass, the native tab bar and scroll edge
+///   gradient the gradient tint: its colors, strength, start and tabs
 ///   font     the custom app font
 ///   icon     the app icon
 ///

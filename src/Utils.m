@@ -1192,6 +1192,7 @@ static BOOL SPKPrefIsGlobalKey(NSString *key) {
             @"interface_appearance_presets",
             @"interface_preset_part_colors",
             @"interface_preset_part_glass",
+            @"interface_preset_part_gradient",
             @"interface_preset_part_font",
             @"interface_preset_part_icon",
             @"general_bedtime_enabled",
