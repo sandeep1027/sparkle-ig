@@ -620,6 +620,10 @@ static NSArray *SPKMessagesSettingsSections(void) {
                         nil),
         SPKTopicSection(SPKL(@"INTERFACE_TITLE"), @[
             lastActiveFormat,
+            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"MESSAGES_CHAT_FILTERS_TITLE")
+                                           icon:SPKSettingsIcon(@"messages")
+                                    defaultsKey:@"msgs_chat_filters"],
+                               SPKL(@"MESSAGES_CHAT_FILTERS_HELP")),
             SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"MESSAGES_INTERFACE_HIDE_TYPING_STATUS_TITLE")
                                            icon:SPKSettingsIcon(@"keyboard")
                                     defaultsKey:@"msgs_disable_typing"],

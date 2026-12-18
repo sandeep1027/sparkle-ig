@@ -335,6 +335,7 @@ Its own page, reached from a single row on the Messages topic that shows how man
 
 ### Interface
 - **Last Active**: Shows the exact time someone was last active in the chat header ("Active at 1:15 AM") instead of a relative label ("Active 2h ago"). Only reformats the presence Instagram already shows — no extra tracking — and leaves the live "Active now" window untouched. Choose **Off**, **Smart** (time alone for today, adds the date for older days), or **Date & Time** (always shows both).
+- **Chat Filters**: Adds a row of chips above the inbox: All, Unread, Groups and People. Picking one narrows the list to those chats. The choice lasts until Instagram is closed. It only changes what the list shows, never the chats.
 - **Hide Typing Status**: Suppresses your typing indicator.
 - **Hide Reels Blend Button**, **Hide Audio Call Button**, **Hide Video Call Button**, **Hide Flag Button**, **No Suggested Chats**.
 

@@ -1645,6 +1645,12 @@
 "MESSAGES_CALL_CONFIRM_START_VIDEO_CALL_CONFIRMATION_MESSAGE" = "Apakah Anda yakin ingin memulai panggilan video?";
 "MESSAGES_CHANGE_THEME_CONFIRM_APPLY_THEME_CHAT_CONFIRMATION_MESSAGE" = "Apakah Anda yakin ingin menerapkan tema ini ke obrolan?";
 "MESSAGES_CHANGE_THEME_CONFIRM_CONFIRM_CHANGE_CHAT_THEME_TEXT" = "Konfirmasi Ubah Tema Obrolan";
+"MESSAGES_CHAT_FILTERS_ALL" = "All";
+"MESSAGES_CHAT_FILTERS_GROUPS" = "Groups";
+"MESSAGES_CHAT_FILTERS_HELP" = "Adds a row above the inbox to show only unread chats, groups or one-to-one chats. The choice lasts until you close Instagram.";
+"MESSAGES_CHAT_FILTERS_PEOPLE" = "People";
+"MESSAGES_CHAT_FILTERS_TITLE" = "Chat Filters";
+"MESSAGES_CHAT_FILTERS_UNREAD" = "Unread";
 "MESSAGES_CONFIRMATION_CONFIRM_AUDIO_CALL_HELP" = "Meminta konfirmasi sebelum panggilan audio dilakukan.";
 "MESSAGES_CONFIRMATION_CONFIRM_AUDIO_CALL_TITLE" = "Konfirmasi Panggilan Audio";
 "MESSAGES_CONFIRMATION_CONFIRM_CHANGING_THEME_HELP" = "Meminta konfirmasi sebelum tema obrolan diubah.";

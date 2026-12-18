@@ -1645,6 +1645,12 @@
 "MESSAGES_CALL_CONFIRM_START_VIDEO_CALL_CONFIRMATION_MESSAGE" = "Möchtest du einen Videoanruf wirklich starten?";
 "MESSAGES_CHANGE_THEME_CONFIRM_APPLY_THEME_CHAT_CONFIRMATION_MESSAGE" = "Möchtest du dieses Design wirklich auf den Chat anwenden?";
 "MESSAGES_CHANGE_THEME_CONFIRM_CONFIRM_CHANGE_CHAT_THEME_TEXT" = "Chat-Designänderung bestätigen";
+"MESSAGES_CHAT_FILTERS_ALL" = "All";
+"MESSAGES_CHAT_FILTERS_GROUPS" = "Groups";
+"MESSAGES_CHAT_FILTERS_HELP" = "Adds a row above the inbox to show only unread chats, groups or one-to-one chats. The choice lasts until you close Instagram.";
+"MESSAGES_CHAT_FILTERS_PEOPLE" = "People";
+"MESSAGES_CHAT_FILTERS_TITLE" = "Chat Filters";
+"MESSAGES_CHAT_FILTERS_UNREAD" = "Unread";
 "MESSAGES_CONFIRMATION_CONFIRM_AUDIO_CALL_HELP" = "Fragt nach einer Bestätigung, bevor ein Audioanruf gestartet wird.";
 "MESSAGES_CONFIRMATION_CONFIRM_AUDIO_CALL_TITLE" = "Audioanruf bestätigen";
 "MESSAGES_CONFIRMATION_CONFIRM_CHANGING_THEME_HELP" = "Fragt nach einer Bestätigung, bevor ein Chat-Design geändert wird.";

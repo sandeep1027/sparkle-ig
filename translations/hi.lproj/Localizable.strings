@@ -1645,6 +1645,12 @@
 "MESSAGES_CALL_CONFIRM_START_VIDEO_CALL_CONFIRMATION_MESSAGE" = "क्या आप निश्चित रूप से एक वीडियो कॉल शुरू करना चाहते हैं?";
 "MESSAGES_CHANGE_THEME_CONFIRM_APPLY_THEME_CHAT_CONFIRMATION_MESSAGE" = "क्या आप निश्चित रूप से इस थीम को चैट पर लागू करना चाहते हैं?";
 "MESSAGES_CHANGE_THEME_CONFIRM_CONFIRM_CHANGE_CHAT_THEME_TEXT" = "चैट थीम बदलने की पुष्टि करें";
+"MESSAGES_CHAT_FILTERS_ALL" = "All";
+"MESSAGES_CHAT_FILTERS_GROUPS" = "Groups";
+"MESSAGES_CHAT_FILTERS_HELP" = "Adds a row above the inbox to show only unread chats, groups or one-to-one chats. The choice lasts until you close Instagram.";
+"MESSAGES_CHAT_FILTERS_PEOPLE" = "People";
+"MESSAGES_CHAT_FILTERS_TITLE" = "Chat Filters";
+"MESSAGES_CHAT_FILTERS_UNREAD" = "Unread";
 "MESSAGES_CONFIRMATION_CONFIRM_AUDIO_CALL_HELP" = "ऑडियो कॉल करने से पहले पुष्टि मांगता है।";
 "MESSAGES_CONFIRMATION_CONFIRM_AUDIO_CALL_TITLE" = "ऑडियो कॉल की पुष्टि करें";
 "MESSAGES_CONFIRMATION_CONFIRM_CHANGING_THEME_HELP" = "चैट थीम बदलने से पहले पुष्टि मांगता है।";

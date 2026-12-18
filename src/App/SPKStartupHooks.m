@@ -114,6 +114,7 @@ FOUNDATION_EXPORT void SPKInstallInstantsHideInInboxHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallVisualMsgModifierHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallNoSuggestedChatsHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallHiddenChatsHooksIfEnabled(void);
+FOUNDATION_EXPORT void SPKInstallInboxChatFiltersHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallHideShareRecipientsHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallChangeThemeConfirmHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallFollowRequestConfirmHooksIfEnabled(void);
@@ -349,6 +350,7 @@ void SPKInstallMessagesSurfaceHooksIfNeeded(void) {
     SPK_INSTALL(SPKInstallVisualMsgModifierHooksIfEnabled);
     SPK_INSTALL(SPKInstallNoSuggestedChatsHooksIfEnabled);
     SPK_INSTALL(SPKInstallHiddenChatsHooksIfEnabled);
+    SPK_INSTALL(SPKInstallInboxChatFiltersHooksIfEnabled);
     SPK_INSTALL(SPKInstallHideShareRecipientsHooksIfEnabled);
     SPK_INSTALL(SPKInstallChangeThemeConfirmHooksIfEnabled);
     SPK_INSTALL(SPKInstallFollowRequestConfirmHooksIfEnabled);
